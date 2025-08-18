@@ -1,0 +1,45 @@
+"name": "Deadlift",
+    "gifUrl": "images/deadlift.jpg",
+    "target": "back",
+    "equipment": "barbell",
+    "description": "Stand with feet hip-width apart, barbell in front. Bend hips and knees to grab bar, then lift by extending hips and knees.",
+    "tutorial": "https://www.youtube.com/watch?v=op9kVnSso6Q"
+  },
+=======
+  {
+    "name": "Deadlift",
+    "gifUrl": "images/deadlift.jpeg",
+    "target": "back",
+    "equipment": "barbell",
+    "description": "Stand with feet hip-width apart, barbell in front. Bend hips and knees to grab bar, then lift by extending hips and knees.",
+    "tutorial": "https://www.youtube.com/watch?v=op9kVnSso6Q"
+  },
+>>>>>>> REPLACE
+
+  {
+    "name": "Bent Over Row",
+    "gifUrl": "images/bent_over_row.jpg",
+    "target": "back",
+    "equipment": "barbell",
+    "description": "Bend at hips with barbell in hands. Pull barbell towards your lower chest, then lower it back down.",
+    "tutorial": "https://www.youtube.com/watch?v=vT2GjY_Umpw"
+  },
+
+<<<<<<< SEARCH
+  {
+    "name": "Lat Pulldown",
+    "gifUrl": "images/lat_pulldown.jpg",
+    "target": "back",
+    "equipment": "machine",
+    "description": "Sit at lat pulldown machine. Pull the bar down to your chest, squeezing your back muscles, then slowly release.",
+    "tutorial": "https://www.youtube.com/watch?v=CAwf7n6Luuc"
+  },
+=======
+  {
+    "name": "Lat Pulldown",
+    "gifUrl": "images/lat_pulldown.jpeg",
+    "target": "back",
+    "equipment": "machine",
+    "description": "Sit at lat pulldown machine. Pull the bar down to your chest, squeezing your back muscles, then slowly release.",
+    "tutorial": "https://www.youtube.com/watch?v=CAwf7n6Luuc"
+  },

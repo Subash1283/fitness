@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitnessHub User Panel</title>
+
+    <!-- Bootstrap CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+    <!-- Your Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+    <div id="wrapper">
+        <!-- Sidebar -->
+        <div id="sidebar-wrapper">
+            <div class="sidebar-heading text-center fw-bold text-uppercase">
+                <i class="bi bi-heart-pulse-fill me-2"></i>FitnessHub
+            </div>
+            <div class="list-group list-group-flush my-3">
+                <a href="#dashboard" class="list-group-item active"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+                <a href="#workouts" class="list-group-item"><i class="bi bi-person-walking me-2"></i>Workouts</a>
+                <a href="#diet" class="list-group-item"><i class="bi bi-egg-fried me-2"></i>Diet Plan</a>
+                <a href="#calorie" class="list-group-item"><i class="bi bi-fire me-2"></i>Calorie Calculator</a>
+                <a href="#profile" class="list-group-item"><i class="bi bi-person-circle me-2"></i>Profile</a>
+                <a href="#workoutCluster" class="list-group-item"><i class="bi bi-bar-chart-line me-2"></i>Workout Cluster Insight</a>
+                <a href="#notifications" class="list-group-item"> <i class="bi bi-bell-fill me-2"></i>Notifications</a>
+                <a href="#goalsform" class="list-group-item list-group-item-action">  <i class="bi bi-flag-fill me-2"></i>Set Fitness Goal</a>
+
+                <a href="#" id="logoutBtn" class="list-group-item text-danger mt-auto"><i class="bi bi-box-arrow-left me-2"></i>Logout</a>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div id="page-content-wrapper">
+            <div class="container-fluid">
+
+                <!-- Notification Panel -->
+                <section id="notifications" class="page-section mb-4">
+                    
+                    
+                    <div class="info-card">
+                        <div class="card-header bg-success text-white p-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-bell-fill me-2"></i>
+                                    Your Notifications
+                                    <span id="notificationBadge" class="badge bg-danger ms-2" style="display: none;">0</span>
+                                </h5>
+                                <div class="notification-actions">
+                                    <button id="refreshNotificationsBtn" class="btn btn-light btn-sm">
+                                        <i class="bi bi-arrow-clockwise"></i> Refresh
+                                    </button>
+                                    <button id="markAllReadBtn" class="btn btn-outline-light btn-sm ms-2">
+                                        <i class="bi bi-check-all"></i> Mark All Read
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card-body p-0">
+                            <!-- Notifications List -->
+                            <div id="notificationsList" class="notifications-list">
+                                <div class="text-center py-5">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading notifications...</span>
+                                    </div>
+                                    <p class="mt-3 text-muted">Loading your notifications...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                        const waterReminderInput = document.getElementById('waterReminderTime');
+                        const exerciseReminderInput = document.getElementById('exerciseReminderTime');
+                        const saveSettingsBtn = document.getElementById('saveNotificationSettingsBtn');
+                        const notificationStatus = document.getElementById('notificationStatus');
+
+                        // Load saved notification preferences on page load
+                        async function loadNotificationPreferences() {
+                            try {
+                                const response = await fetch('../backend/user_notification_preferences.php', {
+                                    method: 'GET',
+                                    credentials: 'include'
+                                });
+                                const data = await response.json();
+                                if (data.preferences) {
+                                    if (data.preferences.water_reminder_time) {
+                                        waterReminderInput.value = data.preferences.water_reminder_time;
+                                    }
+                                    if (data.preferences.exercise_reminder_time) {
+                                        exerciseReminderInput.value = data.preferences.exercise_reminder_time;
+                                    }
+                                }
+                            } catch (error) {
+                                notificationStatus.innerHTML = `<div class="alert alert-danger">Error loading notification settings: ${error.message}</div>`;
+                            }
+                        }
+
+                // Save notification preferences
+                saveSettingsBtn.addEventListener('click', async () => {
+                    const waterTime = waterReminderInput.value;
+                    const exerciseTime = exerciseReminderInput.value;
+
+                    if (!waterTime || !exerciseTime) {
+                        notificationStatus.innerHTML = `<div class="alert alert-warning">Please set both reminder times.</div>`;
+                        setTimeout(() => {
+                            notificationStatus.innerHTML = '';
+                        }, 5000); // Clear after 5 seconds
+                        return;
+                    }
+
+                            try {
+                                const response = await fetch('../backend/user_notification_preferences.php', {
+                                    method: 'POST',
+                                    credentials: 'include',
+                                    headers: {
+                                        'Content-Type': 'application/json'
+                                    },
+                                    body: JSON.stringify({
+                                        water_reminder_time: waterTime,
+                                        exercise_reminder_time: exerciseTime
+                                    })
+                                });
+                                const data = await response.json();
+                                if (data.success) {
+                                    notificationStatus.innerHTML = `<div class="alert alert-success">Notification settings saved successfully.</div>`;
+                                } else if (data.error) {
+                                    notificationStatus.innerHTML = `<div class="alert alert-danger">${data.error}</div>`;
+                                } else {
+                                    notificationStatus.innerHTML = `<div class="alert alert-danger">Failed to save notification settings.</div>`;
+                                }
+                            } catch (error) {
+                                notificationStatus.innerHTML = `<div class="alert alert-danger">Error saving notification settings: ${error.message}</div>`;
+                            }
+                        });
+
+                        // loadNotificationPreferences();
+                    });
+                </script>
+
+                <!-- Section: Dashboard -->
+                <section id="dashboard" class="page-section active">
+                    <h2 class="section-title">Dashboard</h2>
+                    <div class="row g-4">
+                        <!-- Removed Steps Today as per user request -->
+                        <!--
+                        <div class="col-lg-3 col-md-6">
+                            <div class="stat-card d-flex justify-content-between align-items-center">
+                                <div><h3 id="stepsToday">0</h3><p>Steps Today</p></div>
+                                <i class="bi bi-footsteps"></i>
+                            </div>
+                        </div>
+                        -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="stat-card d-flex justify-content-between align-items-center">
+                            <div><h3 id="caloriesBurned">0</h3><p>Calories Burned</p></div>
+                            <i class="bi bi-fire"></i>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="stat-card d-flex justify-content-between align-items-center">
+                            <div><h3 id="workoutMinutes">0<small> min</small></h3><p>Workout Time</p></div>
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="stat-card d-flex justify-content-between align-items-center">
+                    <div>
+                        <small id="todayTaskSummary" class="text-muted"></small>
+                        <br/>
+                        <small id="todayWorkoutSummary" class="text-muted"></small>
+                    </div>
+                    <i class="bi bi-moon-stars-fill"></i>
+                </div>
+            </div>
+                </div>
+                
+                    <!-- Progress Charts Section -->
+                    <div class="row mt-5">
+                        <div class="col-12 d-flex justify-content-between align-items-center">
+                            <h3 class="section-title">Progress Charts</h3><br></br>
+                           
+                        </div>
+                        
+                        <!-- Workout Cluster Insights -->
+                  
+                        <div class="col-12 mb-4">
+                            <div class="info-card p-3">
+                                <h5>Enter Workout Data</h5>
+                                <form id="manualWorkoutForm" class="row g-3 align-items-center">
+                                    <div class="col-auto">
+                                        <label for="manualWorkoutDate" class="col-form-label">Date:</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="date" id="manualWorkoutDate" class="form-control" required />
+                                    </div>
+                                    <div class="col-auto">
+                                        <label for="manualWorkoutDuration" class="col-form-label">Duration (minutes):</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="number" id="manualWorkoutDuration" class="form-control" min="0" required />
+                                    </div>
+                                    <div class="col-auto">
+                                        <label for="manualCaloriesBurned" class="col-form-label">Calories Burned:</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="number" id="manualCaloriesBurned" class="form-control" min="0" required />
+                                    </div>
+                                    <div class="col-auto">
+                                        <button type="submit" class="btn btn-primary">Save Workout Data</button>
+                                    </div>
+                                </form>
+                                <div id="manualWorkoutMessage" class="mt-2"></div>
+
+                                <script>
+                                async function fetchWorkoutData(interval = '') {
+                                    try {
+                                        let url = `../backend/get_workout_stats.php`;
+                                        if (interval) {
+                                            url += `?interval=${interval}`;
+                                        }
+                                        const response = await fetch(url, {
+                                            method: 'GET',
+                                            credentials: 'include'
+                                        });
+                                        const result = await response.json();
+                                        if (result.success) {
+                                            return result.data;
+                                        } else {
+                                            console.error('Failed to fetch workout data:', result.error);
+                                            return [];
+                                        }
+                                    } catch (error) {
+                                        console.error('Error fetching workout data:', error);
+                                        return [];
+                                    }
+                                }
+
+                                function updateTable(data) {
+                                    const tbody = document.getElementById('workoutTableBody');
+                                    tbody.innerHTML = '';
+
+                                    // Sort data by date ascending
+                                    data.sort((a, b) => {
+                                        const dateA = new Date(a.interval_start_date || a.workout_date);
+                                        const dateB = new Date(b.interval_start_date || b.workout_date);
+                                        return dateA - dateB;
+                                    });
+
+                                    data.forEach(d => {
+                                        const row = tbody.insertRow();
+                                        row.insertCell(0).textContent = d.interval_start_date || d.workout_date;
+                                        row.insertCell(1).textContent = d.total_duration !== undefined ? d.total_duration : d.duration;
+                                        row.insertCell(2).textContent = d.total_calories !== undefined ? d.total_calories : d.calories_burned;
+                                    });
+                                }
+
+                                async function init() {
+                                    const intervalSelect = document.getElementById('intervalSelect');
+                                    // Fetch raw data (no interval) to get separate rows
+                                    const data = await fetchWorkoutData('');
+                                    updateTable(data);
+                                }
+
+                                const intervalSelect = document.getElementById('intervalSelect');
+                                if (intervalSelect) {
+                                    intervalSelect.addEventListener('change', () => {
+                                        // On interval change, fetch aggregated data for charts or stats if needed
+                                        // But for table, fetch raw data to show separate rows
+                                        init();
+                                    });
+                                }
+
+                                // Initialize table on page load
+                                init();
+                                </script>
+
+                                <script>
+                                document.getElementById('manualWorkoutForm').addEventListener('submit', async function(e) {
+                                    e.preventDefault();
+                                    const messageDiv = document.getElementById('manualWorkoutMessage');
+                                    messageDiv.textContent = '';
+                                    messageDiv.className = '';
+
+                                    const date = document.getElementById('manualWorkoutDate').value;
+                                    const duration = parseFloat(document.getElementById('manualWorkoutDuration').value);
+                                    const calories = parseFloat(document.getElementById('manualCaloriesBurned').value);
+
+                                    if (!date || isNaN(duration) || isNaN(calories)) {
+                                        messageDiv.textContent = 'Please fill in all fields correctly.';
+                                        messageDiv.className = 'text-danger';
+                                        return;
+                                    }
+
+                                    try {
+                                        const response = await fetch('../backend/update_workout_stats.php', {
+                                            method: 'POST',
+                                            credentials: 'include',
+                                            headers: {
+                                                'Content-Type': 'application/json'
+                                            },
+                                            body: JSON.stringify({ workout_date: date, duration, calories })
+                                        });
+                                        const result = await response.json();
+                                        if (result.success) {
+                                            messageDiv.textContent = 'Workout data saved successfully.';
+                                            messageDiv.className = 'text-success';
+
+                                            // Manually refresh table by calling existing functions
+                                            if (typeof fetchWorkoutData === 'function' && typeof updateTable === 'function') {
+                                                // Fetch raw data (no interval) to reflect latest saved data immediately
+                                                const data = await fetchWorkoutData('');
+                                                updateTable(data);
+                                            }
+                                        } else {
+                                            messageDiv.textContent = result.error || 'Failed to save workout data.';
+                                            messageDiv.className = 'text-danger';
+                                        }
+                                    } catch (error) {
+                                        messageDiv.textContent = 'Error saving workout data.';
+                                        messageDiv.className = 'text-danger';
+                                        console.error('Error saving workout data:', error);
+                                    }
+                                });
+                                </script>
+                            </div>
+                        </div>
+                        <div class="col-12 mb-4">
+                            <div class="info-card p-3">
+                                <h5>Workout Data Table</h5>
+                                <table class="table table-striped" id="workoutTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Duration (minutes)</th>
+                                            <th>Calories Burned</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="workoutTableBody">
+                                        <!-- Data rows will be inserted here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Manual Data Input for Charts -->
+                    <!-- Removed manual progress data input as per user request -->
+                    <!--
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="info-card">
+                                <h5>Add Manual Progress Data</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-3">
+                                        <label class="form-label">Date</label>
+                                        <input type="date" id="manualDate" class="form-control">
+                                    </div>
+                                    <!-- Removed Steps input as per user request -->
+                                    <!--
+                                    <div class="col-md-2">
+                                        <label class="form-label">Steps</label>
+                                        <input type="number" id="manualChartSteps" class="form-control" placeholder="Steps">
+                                    </div>
+                                    -->
+                           
+            </section>
+
+                <!-- Section: Workouts -->
+                <section id="workouts" class="page-section">
+                    <h2 class="section-title">Workout Explorer</h2>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <label for="bodyPartSelect" class="form-label me-2"><i class="bi bi-person-check-fill"></i> Select Body Part:</label>
+                            <select id="bodyPartSelect" class="form-select d-inline-block w-auto">
+                                <option selected>Choose a body part...</option>
+                                <option value="chest">Chest</option>
+                                <option value="back">Back</option>
+                                <option value="cardio">Cardio</option>
+                                <option value="shoulders">Shoulders</option>
+                                <option value="upper arms">Upper Arms</option>
+                                <option value="upper legs">Upper Legs</option>
+                                <option value="waist">Waist (Abs)</option>
+                            </select>
+                            <button id="fetchWorkoutsBtn" class="btn btn-primary ms-2">Find</button>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <button id="workoutTimerBtn" class="btn btn-outline-success">Start Workout Timer</button>
+                         
+                            <button id="resetTimerBtn" class="btn btn-warning" style="display: none;">Reset</button>
+                            <span id="workoutTimerDisplay" class="ms-2 fw-bold text-primary">00:00:00</span>
+                            <div id="caloriesDisplay" class="ms-2 text-success fw-bold" style="font-size: 0.9rem;">0 cal</div>
+                        </div>
+                    </div>
+                    <div class="loader text-center my-5" style="display:none;">
+                        <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+                    </div>
+                    <div id="workout-results" class="row g-4"></div>
+                </section>
+                
+            
+                <section id="diet" class="page-section">
+                    <h2 class="section-title">Diet Plan</h2>
+                    
+     
+
+                    <script>
+                        // --- CONTENT-BASED RECOMMENDATION SCRIPT ---
+                        document.getElementById('fetchFoodRecommendationsBtn').addEventListener('click', async () => {
+                            const recommendationsDiv = document.getElementById('foodRecommendations');
+                            const loader = document.getElementById('foodRecLoader');
+
+                            loader.style.display = 'block';
+                            recommendationsDiv.innerHTML = '';
+
+                            try {
+                                // This endpoint would use a content-based algorithm on the backend.
+                                // It analyzes the user's previously searched/logged foods and finds
+                                // items with similar nutritional profiles (e.g., high protein, low carb).
+                                const response = await fetch(`../backend/get_food_recommendations.php`, {
+                                    credentials: 'include' // Send user session cookie
+                                });
+                                
+                                if (!response.ok) {
+                                    const errorData = await response.json();
+                                    throw new Error(errorData.error || `HTTP error! status: ${response.status}`);
+                                }
+                                
+                                const recommendations = await response.json();
+
+                                if (recommendations.length === 0) {
+                                    recommendationsDiv.innerHTML = `<div class="alert alert-info">No recommendations available. Start searching for foods to get personalized suggestions.</div>`;
+                                } else {
+                                    recommendations.forEach(food => {
+                                        recommendationsDiv.innerHTML += `
+                                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                                <div class="info-card api-card h-100">
+                                                    <img src="${food.image}" class="card-img-top" alt="${food.name}" loading="lazy" style="height: 150px; object-fit: cover;">
+                                                    <div class="card-body">
+                                                        <h6 class="card-title text-capitalize">${food.name}</h6>
+                                                        <p class="card-text small">${food.reason}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        `;
+                                    });
+                                }
+                            } catch (error) {
+                                console.error("Food recommendation fetch error:", error);
+                                recommendationsDiv.innerHTML = `<div class="alert alert-danger">Failed to load recommendations: ${error.message}</div>`;
+                            } finally {
+                                loader.style.display = 'none';
+                            }
+                        });
+                    </script>
+
+                    <div class="row mb-4">
+                        <div class="col-md-8 col-lg-6">
+                            <form id="mealForm" class="input-group">
+                                <input type="text" id="query" class="form-control" placeholder="Search food (e.g., 1 cup rice, 100gm meat)" required />
+                                <button type="submit" class="btn btn-primary">Get Nutrition</button>
+                            </form>
+                            <!-- Removed Food Surplus Input as per user request -->
+                            <!--
+                            <div class="mt-3">
+                                <label for="foodSurplusInput" class="form-label">Food Surplus (calories)</label>
+                                <input type="number" id="foodSurplusInput" class="form-control" placeholder="Enter calories surplus" min="0" value="0" />
+                            </div>
+                            -->
+                        </div>
+                    </div>
+                    <div class="loader text-center my-5" style="display:none;">
+                        <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+                    </div>
+                    <div id="nutritionResult" class="row g-4"></div>
+                </section>
+                <!-- Section: Calorie Calculator -->
+                <section id="calorie" class="page-section">
+                    <h2 class="section-title">Daily Calorie Calculator</h2>
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="info-card">
+                                <form id="calorieCalculatorForm">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="calorieAge" class="form-label fw-bold">Age (years)</label>
+                                            <input type="number" class="form-control" id="calorieAge" min="15" max="100" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="calorieGender" class="form-label fw-bold">Gender</label>
+                                            <select class="form-select" id="calorieGender" required>
+                                                <option value="">Select Gender</option>
+                                                <option value="male">Male</option>
+                                                <option value="female">Female</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="calorieWeight" class="form-label fw-bold">Weight (kg)</label>
+                                            <input type="number" class="form-control" id="calorieWeight" min="30" max="300" step="0.1" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-bold">Height</label>
+                                            <div class="d-flex gap-2">
+                                                <input type="number" id="calorieHeightFeet" class="form-control" placeholder="Feet" min="0" required />
+                                                <input type="number" id="calorieHeightInches" class="form-control" placeholder="Inches" min="0" max="11" required />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label class="form-label fw-bold">Activity Level</label>
+                                        <div class="mb-2">
+                                            <input type="radio" name="activity" value="1.2" id="sedentary" required>
+                                            <label for="sedentary" class="ms-2">Sedentary (little or no exercise)</label>
+                                        </div>
+                                        <div class="mb-2">
+                                            <input type="radio" name="activity" value="1.375" id="light">
+                                            <label for="light" class="ms-2">Lightly active (light exercise 1-3 days/week)</label>
+                                        </div>
+                                        <div class="mb-2">
+                                            <input type="radio" name="activity" value="1.55" id="moderate">
+                                            <label for="moderate" class="ms-2">Moderately active (moderate exercise 3-5 days/week)</label>
+                                        </div>
+                                        <div class="mb-2">
+                                            <input type="radio" name="activity" value="1.725" id="active">
+                                            <label for="active" class="ms-2">Very active (hard exercise 6-7 days/week)</label>
+                                        </div>
+                                        <div class="mb-3">
+                                            <input type="radio" name="activity" value="1.9" id="extra">
+                                            <label for="extra" class="ms-2">Extra active (very hard exercise, physical job)</label>
+                                        </div>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary w-100 py-2">
+                                        <i class="bi bi-calculator me-2"></i>Calculate Daily Calories
+                                    </button>
+                                </form>
+                                
+                                <div id="calorieResults" class="mt-4" style="display: none;">
+                                    <div class="alert alert-info">
+                                        <h5 class="mb-2">Your Daily Calorie Needs</h5>
+                                        <div id="calorieBreakdown"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Profile -->
+                <section id="profile" class="page-section">
+                    <h2 class="section-title">My Profile</h2>
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="info-card text-center">
+                                <img src="" alt="Profile Image" class="profile-image mb-3" id="profileImage" />
+                                <h3 class="fw-bold" id="username"></h3>
+                    <p class="text-muted" id="email"></p>
+                    <p id="verificationStatus"></p> <!-- New line for verification status -->
+                                <hr>
+                                <div class="row text-start mt-4">
+                                   <div class="col-md-6 mb-3"><p><strong>Age:</strong> <span id="ageText" class="editable-text"></span></p></div>
+                                   <div class="col-md-6 mb-3"><p><strong>Gender:</strong> <span id="genderText"></span></p></div>
+                                   <div class="col-md-6 mb-3"><p><strong>Height:</strong> <span id="heightText" class="editable-text"></span></p></div>
+                                   <div class="col-md-6 mb-3"><p><strong>Weight:</strong> <span id="weightText" class="editable-text"></span></p></div>
+                                </div>
+                                <p class="text-start mt-2"><strong>Bio:</strong> <span id="bioText" class="editable-text"></span></p>
+                                <div id="profileImageUploadContainer" class="d-none mb-3">
+                                    <label for="profileImageInput" class="form-label fw-bold">Upload Profile Image</label>
+                                    <input type="file" id="profileImageInput" accept="image/*" class="form-control" />
+                                </div>
+                                <button id="editProfileBtn" class="btn btn-outline-primary mt-3">Edit Profile</button>
+                                <button id="saveProfileBtn" class="btn btn-primary mt-3 d-none">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Fitness Goals -->
+                <section id="goalsform" class="page-section">
+                    <h2 class="section-title">Set Your Fitness Goals</h2>
+                    <div class="info-card mt-4 text-start p-3">
+                        <form id="goalsForm" class="row g-3">
+                            <div class="col-md-6">
+                                <label for="goalType" class="form-label">Goal Type</label>
+                                <select id="goalType" class="form-select" required>
+                                    <option value="" selected>Select goal</option>
+                                    <option value="weight_loss">Weight Loss</option>
+                                    <option value="weight_gain">Weight Gain</option>
+                                    <option value="balanced_weight">Balanced Weight</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="goalValue" class="form-label">Goal Value</label>
+                                <input type="text" id="goalValue" class="form-control" placeholder="e.g., Lose 5 kg" required />
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-success">Save Goal</button>
+                            </div>
+                        </form>
+                        <div id="goalsMessage" class="mt-3"></div>
+                        <div id="currentGoals" class="mt-3"></div>
+                    </div>
+                </section>
+
+                <!-- Section: Workout Cluster Insight -->
+                <section id="workoutCluster" class="page-section">
+                    <h2 class="section-title">Workout Cluster Insights</h2>
+                    <div class="row g-3">
+                        <div class="col-md-6 col-lg-6">
+                            <div class="card p-3">
+                                <h5>Workout Frequency</h5>
+                                <canvas id="workoutFrequencyChart" style="height: 250px;"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-6">
+                            <div class="card p-3">
+                                <h5>Intensity Distribution</h5>
+                                <canvas id="intensityDistributionChart" style="height: 250px;"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="card p-3 mt-3">
+                                <h5>Calories Burned Trend</h5>
+                                <canvas id="caloriesBurnedTrendChart" style="height: 300px;"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-6 mt-3">
+                            <div class="card p-3">
+                                <h5>Workout Type Breakdown</h5>
+                                <canvas id="workoutTypeBreakdownChart" style="height: 250px;"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-6 mt-3">
+                            <div class="card p-3">
+                                <h5>Performance Metrics</h5>
+                                <canvas id="performanceMetricsChart" style="height: 250px;"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-12 mt-3">
+                            <div class="alert alert-info">
+                                <h5>AI Insights</h5>
+                                <ul>
+                                    <li>Your most active workout days are typically mid-week</li>
+                                    <li>High-intensity workouts show 40% better calorie burn efficiency</li>
+                                    <li>Consistent workout patterns detected over the last 30 days</li>
+                                    <li>Recommended: Increase workout frequency by 1-2 sessions per week for optimal results</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+      
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- Navigation Logic ---
+        const navLinks = document.querySelectorAll('#sidebar-wrapper .list-group-item');
+        const sections = document.querySelectorAll('.page-section');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        const handleNavigation = (hash) => {
+            const targetId = hash ? hash.substring(1) : 'dashboard';
+            const targetLink = document.querySelector(`a[href="#${targetId}"]`);
+
+            if (!targetLink) return;
+
+            navLinks.forEach(l => l.classList.remove('active'));
+            targetLink.classList.add('active');
+
+            sections.forEach(sec => {
+                sec.classList.remove('active');
+                if (sec.id === targetId) {
+                    sec.classList.add('active');
+                }
+            });
+        };
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    e.preventDefault();
+                    window.location.hash = href;
+                }
+            });
+        });
+
+        // --- Logout Button ---
+        logoutBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                // In a real app, you would also clear session/token here
+                window.location.href = 'fitness_home.html';
+            }
+        });
+
+        window.addEventListener('hashchange', () => handleNavigation(window.location.hash));
+        handleNavigation(window.location.hash || '#dashboard');
+
+        // --- Fetch Profile from backend ---
+        async function fetchUserProfile() {
+            try {
+                console.log('Fetching profile...');
+                const response = await fetch('../backend/get_profile.php', { credentials: 'include' });
+                const data = await response.json();
+                console.log('Profile data received:', data);
+                if (data.error) {
+                    console.error('Profile fetch error:', data.error);
+                    // Redirect to login or show an error if the profile can't be fetched
+                    return;
+                }
+                const userProfile = data.profile;
+
+                // Update the profile section with the fetched data
+                document.getElementById('verificationStatus').innerHTML = userProfile.is_verified ? 
+                    '<i class="bi bi-check-circle text-success"></i> Verified' : 
+                    '<i class="bi bi-x-circle text-danger"></i> Unverified';
+                document.getElementById('profileImage').src = userProfile.profile_image ? '../' + userProfile.profile_image : '';
+                document.getElementById('username').textContent = userProfile.username;
+                document.getElementById('email').textContent = userProfile.email;
+                document.getElementById('ageText').textContent = userProfile.age || 'N/A';
+                document.getElementById('genderText').textContent = userProfile.gender || 'N/A';
+                document.getElementById('heightText').textContent = userProfile.height || 'N/A';
+                document.getElementById('weightText').textContent = userProfile.weight ? `${userProfile.weight} lbs` : 'N/A';
+                document.getElementById('bioText').textContent = userProfile.bio || 'N/A';
+
+                // Store current profile data for editing
+                window.currentProfile = userProfile;
+
+                // Set currentUserId for recommendation API calls
+                window.currentUserId = userProfile.id || userProfile.user_id || null;
+            } catch (error) {
+                console.error('Error fetching profile:', error);
+            }
+        }
+        window.fetchUserProfile = fetchUserProfile;
+
+        fetchUserProfile();
+
+        // --- Calorie Calculator ---
+        document.getElementById('calorieCalculatorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const age = parseInt(document.getElementById('calorieAge').value);
+            const gender = document.getElementById('calorieGender').value;
+            const weight = parseFloat(document.getElementById('calorieWeight').value);
+            const feet = parseFloat(document.getElementById('calorieHeightFeet').value);
+            const inches = parseFloat(document.querySelector('#calorieHeightInches').value) || 0;
+            const activityLevel = parseFloat(document.querySelector('input[name="activity"]:checked').value);
+            
+            // Validate inputs
+            if (!age || !gender || !weight || !feet || !activityLevel) {
+                document.getElementById('calorieResults').innerHTML = '<div class="alert alert-warning">Please fill in all fields.</div>';
+                document.getElementById('calorieResults').style.display = 'block';
+                return;
+            }
+
+            // Convert height to cm
+            const height = (feet * 30.48) + (inches * 2.54);
+
+            // Calculate BMR (Basal Metabolic Rate) using Mifflin-St Jeor equation
+            let bmr;
+            if (gender === 'male') {
+                bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+            } else {
+                bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+            }
+            
+            // Calculate TDEE (Total Daily Energy Expenditure)
+            const tdee = bmr * activityLevel;
+            
+            // Calculate macros
+            const protein = Math.round(weight * 2.2); // 2.2g per kg body weight
+            const fat = Math.round((tdee * 0.25) / 9); // 25% of calories from fat
+            const carbs = Math.round((tdee - (protein * 4) - (fat * 9)) / 4); // Remaining calories from carbs
+            
+            // Display results
+            const resultsDiv = document.getElementById('calorieBreakdown');
+            resultsDiv.innerHTML = `
+                <div class="text-center mb-3">
+                    <h4>Daily Calorie Target: <span class="text-primary">${Math.round(tdee)} kcal</span></h4>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-2">
+                        <div class="card bg-primary text-white">
+                            <div class="card-body text-center">
+                                <h5>Protein</h5>
+                                <p class="mb-1">${protein}g</p>
+                                <small>${Math.round(protein * 4)} kcal</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <div class="card bg-success text-white">
+                            <div class="card-body text-center">
+                                <h5>Carbs</h5>
+                                <p class="mb-1">${carbs}g</p>
+                                <small>${Math.round(carbs * 4)} kcal</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <div class="card bg-warning text-white">
+                            <div class="card-body text-center">
+                                <h5>Fat</h5>
+                                <p class="mb-1">${fat}g</p>
+                                <small>${Math.round(fat * 9)} kcal</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <h5>Recommendations:</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Drink at least 8 glasses of water daily</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Include lean proteins in every meal</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Track your calories using our food nutrition tool</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Adjust intake based on your fitness goals</li>
+                    </ul>
+                </div>
+            `;
+            
+            document.getElementById('calorieResults').style.display = 'block';
+        });
+
+        // --- API Fetching Logic ---
+
+        // WORKOUTS (ExerciseDB)
+        document.getElementById('fetchWorkoutsBtn').addEventListener('click', async () => {
+            const bodyPart = document.getElementById('bodyPartSelect').value;
+            const resultsDiv = document.getElementById('workout-results');
+            const loader = document.querySelector('#workouts .loader');
+
+            if (bodyPart === 'Choose a body part...') {
+                alert('Please select a body part.');
+                return;
+            }
+
+            const url = `../backend/get_workouts.php?bodyPart=${encodeURIComponent(bodyPart)}`;
+
+            loader.style.display = 'block';
+            resultsDiv.innerHTML = '';
+
+            try {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const data = await response.json();
+
+                if (data.length === 0) {
+                    resultsDiv.innerHTML = `<div class="alert alert-warning">No exercises found for this body part.</div>`;
+                } else {
+data.forEach(w => {
+    resultsDiv.innerHTML +=
+        `<div class="col-lg-4 col-md-6">
+            <div class="info-card api-card">
+<img src="../${w.gifUrl}" class="card-img-top" alt="${w.name}" loading="lazy">
+                <div class="card-body">
+                    <h5 class="card-title text-capitalize">${w.name}</h5>
+                    <span class="badge bg-secondary text-capitalize me-1">${w.target}</span>
+                    <span class="badge bg-info text-capitalize">${w.equipment}</span>
+                    <p class="mt-2">${w.description || ''}</p>
+                    ${w.tutorial ? `<a href="${w.tutorial}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary mt-2">Watch Tutorial</a>` : ''}
+                </div>
+            </div>
+        </div>`;
+});
+                }
+            } catch (error) {
+                console.error("Workout fetch error:", error);
+                resultsDiv.innerHTML = `<div class="alert alert-danger">Failed to load workouts. The API might be down or your key is invalid.</div>`;
+            } finally {
+                loader.style.display = 'none';
+            }
+        });
+
+        // DIET PLAN (Spoonacular)
+        // Removed duplicate mealForm submit event listener to avoid conflicts
+
+        // Food Nutrition Lookup
+document.getElementById('mealForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const query = document.getElementById('query').value.trim();
+    const resultDiv = document.getElementById('nutritionResult');
+    const loader = document.querySelector('#diet .loader');
+
+    if (!query) {
+        resultDiv.innerHTML = `<div class="alert alert-warning">Please enter a food name.</div>`;
+        return;
+    }
+
+    loader.style.display = 'block';
+    resultDiv.innerHTML = '';
+
+    try {
+        const response = await fetch(`../backend/get_food_nutrition.php?query=${encodeURIComponent(query)}`);
+        if (!response.ok) {
+            if (response.status === 404) {
+                resultDiv.innerHTML = `<div class="alert alert-danger">Food item not found.</div>`;
+            } else {
+                resultDiv.innerHTML = `<div class="alert alert-danger">Failed to fetch nutrition data.</div>`;
+            }
+            loader.style.display = 'none';
+            return;
+        }
+        const data = await response.json();
+
+        resultDiv.innerHTML = `
+            <div class="card">
+                <div class="card-body d-flex flex-column align-items-center">
+                    ${data.image ? `<img src="${data.image}" alt="${data.food}" class="img-fluid mb-3" style="max-height: 200px; object-fit: contain;">` : ''}
+                    <h5 class="card-title text-capitalize">${data.food}</h5>
+                    <p><strong>Calories:</strong> ${data.calories} kcal</p>
+                    <p><strong>Protein:</strong> ${data.protein} g</p>
+                    <p><strong>Fat:</strong> ${data.fat} g</p>
+                    <p><strong>Carbohydrates:</strong> ${data.carbs} g</p>
+                </div>
+            </div>
+        `;
+    } catch (error) {
+        resultDiv.innerHTML = `<div class="alert alert-danger">Error fetching nutrition data.</div>`;
+    } finally {
+        loader.style.display = 'none';
+    }
+});
+
+        // Removed food nutrition form event listener as per user request
+    });
+
+    // --- Edit Profile functionality ---
+    const editBtn = document.getElementById('editProfileBtn');
+    const saveBtn = document.getElementById('saveProfileBtn');
+
+    editBtn.addEventListener('click', () => {
+        // Replace text spans with input fields
+        const ageText = document.getElementById('ageText');
+        const genderText = document.getElementById('genderText');
+        const weightText = document.getElementById('weightText');
+        const bioText = document.getElementById('bioText');
+        const heightText = document.getElementById('heightText');
+        // const profileImageUploadContainer = document.getElementById('profileImageUploadContainer');
+
+        ageText.parentElement.innerHTML = `<strong>Age:</strong> <input type="number" id="ageInput" class="form-control" value="${window.currentProfile.age || ''}" />`;
+        genderText.parentElement.innerHTML = `<strong>Gender:</strong>
+            <select id="genderInput" class="form-select">
+                <option value="male" ${window.currentProfile.gender === 'male' ? 'selected' : ''}>Male</option>
+                <option value="female" ${window.currentProfile.gender === 'female' ? 'selected' : ''}>Female</option>
+                <option value="other" ${window.currentProfile.gender === 'other' ? 'selected' : ''}>Other</option>
+            </select>`;
+        weightText.parentElement.innerHTML = `<strong>Weight:</strong> <input type="number" id="weightInput" class="form-control" value="${window.currentProfile.weight || ''}" />`;
+        bioText.parentElement.innerHTML = `<strong>Bio:</strong> <textarea id="bioInput" class="form-control" rows="3">${window.currentProfile.bio || ''}</textarea>`;
+        heightText.parentElement.innerHTML = `<strong>Height:</strong> <input type="text" id="heightInput" class="form-control" value="${window.currentProfile.height || ''}" />`;
+
+        // profileImageUploadContainer.classList.remove('d-none');
+        editBtn.classList.add('d-none');
+        saveBtn.classList.remove('d-none');
+    });
+
+    saveBtn.addEventListener('click', async () => {
+        console.log('Saving profile...');
+        const age = document.getElementById('ageInput').value;
+        const gender = document.getElementById('genderInput').value;
+        const weight = document.getElementById('weightInput').value;
+        const bio = document.getElementById('bioInput').value;
+        const height = document.getElementById('heightInput').value;
+        const profileImageInput = document.getElementById('profileImageInput');
+
+        const formData = new FormData();
+        formData.append('age', age);
+        formData.append('gender', gender);
+        formData.append('weight', weight);
+        formData.append('bio', bio);
+        formData.append('height', height);
+
+        if (profileImageInput.files.length > 0) {
+            formData.append('profile_image', profileImageInput.files[0]);
+        }
+
+        try {
+            const response = await fetch('../backend/update_profile.php', {
+                method: 'POST',
+                body: formData,
+                credentials: 'include'
+            });
+            const data = await response.json();
+            console.log('Update response:', data);
+            if (data.error) {
+                alert('Error updating profile: ' + data.error);
+                return;
+            }
+            alert('Profile updated successfully');
+
+            // Update currentProfile and refresh display
+            window.currentProfile.age = age;
+            window.currentProfile.gender = gender;
+            window.currentProfile.weight = weight;
+            window.currentProfile.bio = bio;
+            window.currentProfile.height = height;
+
+            if (data.profile_image) {
+                document.getElementById('profileImage').src = data.profile_image + '?t=' + new Date().getTime();
+                // profileImageInput.value = '';
+            }
+
+            // Replace inputs with text spans by refreshing the profile data
+            await window.fetchUserProfile();
+
+            // Replace input fields back with text spans showing updated data
+            const ageInput = document.getElementById('ageInput');
+            const genderInput = document.getElementById('genderInput');
+            const weightInput = document.getElementById('weightInput');
+            const bioInput = document.getElementById('bioInput');
+            const heightInput = document.getElementById('heightInput');
+
+            if (ageInput) {
+                ageInput.parentElement.innerHTML = `<strong>Age:</strong> <span id="ageText" class="editable-text">${window.currentProfile.age || 'N/A'}</span>`;
+            }
+            if (genderInput) {
+                genderInput.parentElement.innerHTML = `<strong>Gender:</strong> <span id="genderText">${window.currentProfile.gender || 'N/A'}</span>`;
+            }
+            if (weightInput) {
+                weightInput.parentElement.innerHTML = `<strong>Weight:</strong> <span id="weightText" class="editable-text">${window.currentProfile.weight ? window.currentProfile.weight + ' lbs' : 'N/A'}</span>`;
+            }
+            if (bioInput) {
+                bioInput.parentElement.innerHTML = `<strong>Bio:</strong> <span id="bioText" class="editable-text">${window.currentProfile.bio || 'N/A'}</span>`;
+            }
+            if (heightInput) {
+                heightInput.parentElement.innerHTML = `<strong>Height:</strong> <span id="heightText" class="editable-text">${window.currentProfile.height || 'N/A'}</span>`;
+            }
+
+            // Hide profile image upload container if visible
+            const profileImageUploadContainer = document.getElementById('profileImageUploadContainer');
+            if (profileImageUploadContainer) {
+                profileImageUploadContainer.classList.add('d-none');
+            }
+
+            // Re-hide the save button and show the edit button
+            saveBtn.classList.add('d-none');
+            editBtn.classList.remove('d-none');
+
+        } catch (error) {
+            alert('Error updating profile: ' + error.message);
+        }
+    });
+    </script>
+    <script>
+        document.getElementById('sendNotificationsBtn').addEventListener('click', async () => {
+            const statusDiv = document.getElementById('notificationStatus');
+            statusDiv.innerHTML = 'Sending notifications...';
+
+            try {
+                const response = await fetch('../backend/send_notifications.php', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    statusDiv.innerHTML = `<div class="alert alert-success">${data.message}</div>`;
+                } else {
+                    statusDiv.innerHTML = `<div class="alert alert-danger">${data.error || 'Failed to send notifications'}</div>`;
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="alert alert-danger">Error sending notifications: ${error.message}</div>`;
+            }
+        });
+
+        // Handle fitness goals form submission
+        const goalsForm = document.getElementById('goalsForm');
+        const goalsMessage = document.getElementById('goalsMessage');
+        const currentGoalsDiv = document.getElementById('currentGoals');
+
+        async function fetchUserGoals() {
+            try {
+                const response = await fetch('../backend/user_goals.php', {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+                const data = await response.json();
+                if (data.goals) {
+                    if (data.goals.length === 0) {
+                        currentGoalsDiv.innerHTML = '<p>No fitness goals set yet.</p>';
+                    } else {
+                        let html = '<ul class="list-group">';
+                        data.goals.forEach(goal => {
+                            html += `<li class="list-group-item"><strong>${goal.goal_type.replace('_', ' ')}</strong>: ${goal.goal_value}</li>`;
+                        });
+                        html += '</ul>';
+                        currentGoalsDiv.innerHTML = html;
+                    }
+                } else {
+                    currentGoalsDiv.innerHTML = '<p>Failed to load goals.</p>';
+                }
+            } catch (error) {
+                currentGoalsDiv.innerHTML = `<p>Error loading goals: ${error.message}</p>`;
+            }
+        }
+
+        goalsForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            goalsMessage.textContent = '';
+            const goalType = document.getElementById('goalType').value;
+            const goalValue = document.getElementById('goalValue').value.trim();
+
+            if (!goalType || !goalValue) {
+                goalsMessage.textContent = 'Please fill in all fields.';
+                goalsMessage.className = 'text-danger mt-2';
+                return;
+            }
+
+            try {
+                const response = await fetch('../backend/user_goals.php', {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ goal_type: goalType, goal_value: goalValue })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    goalsMessage.textContent = 'Goal saved successfully!';
+                    goalsMessage.className = 'text-success mt-2';
+                    goalsForm.reset();
+                    fetchUserGoals();
+                } else if (data.error) {
+                    goalsMessage.textContent = data.error;
+                    goalsMessage.className = 'text-danger mt-2';
+                } else {
+                    goalsMessage.textContent = 'Failed to save goal.';
+                    goalsMessage.className = 'text-danger mt-2';
+                }
+            } catch (error) {
+                goalsMessage.textContent = 'Error saving goal: ' + error.message;
+                goalsMessage.className = 'text-danger mt-2';
+            }
+        });
+
+        // Fetch and display current goals on page load
+        fetchUserGoals();
+
+        // Handle delete goal button click
+        function handleDeleteGoal(goalType) {
+            if (!confirm(`Are you sure you want to delete the goal: ${goalType.replace('_', ' ')}?`)) {
+                return;
+            }
+            fetch('../backend/user_goals.php', {
+                method: 'DELETE',
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ goal_type: goalType })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    goalsMessage.textContent = 'Goal deleted successfully!';
+                    goalsMessage.className = 'text-success mt-2';
+                    fetchUserGoals();
+                } else if (data.error) {
+                    goalsMessage.textContent = data.error;
+                    goalsMessage.className = 'text-danger mt-2';
+                } else {
+                    goalsMessage.textContent = 'Failed to delete goal.';
+                    goalsMessage.className = 'text-danger mt-2';
+                }
+            })
+            .catch(error => {
+                goalsMessage.textContent = 'Error deleting goal: ' + error.message;
+                goalsMessage.className = 'text-danger mt-2';
+            });
+        }
+
+        // Modify fetchUserGoals to add delete buttons
+        async function fetchUserGoals() {
+            try {
+                const response = await fetch('../backend/user_goals.php', {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+                const data = await response.json();
+                if (data.goals) {
+                    if (data.goals.length === 0) {
+                        currentGoalsDiv.innerHTML = '<p>No fitness goals set yet.</p>';
+                    } else {
+                        let html = '<ul class="list-group">';
+                        data.goals.forEach(goal => {
+                            html += `<li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span><strong>${goal.goal_type.replace('_', ' ')}</strong>: ${goal.goal_value}</span>
+                                <button class="btn btn-sm btn-danger" onclick="handleDeleteGoal('${goal.goal_type}')">Delete</button>
+                            </li>`;
+                        });
+                        html += '</ul>';
+                        currentGoalsDiv.innerHTML = html;
+                    }
+                } else {
+                    currentGoalsDiv.innerHTML = '<p>Failed to load goals.</p>';
+                }
+            } catch (error) {
+                currentGoalsDiv.innerHTML = `<p>Error loading goals: ${error.message}</p>`;
+            }
+        }
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Fetch dashboard stats from backend
+            try {
+                const response = await fetch('../backend/get_dashboard_stats.php', {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+                if (!response.ok) throw new Error('Failed to fetch dashboard stats');
+                const data = await response.json();
+
+                // Update dashboard with real data
+                document.getElementById('stepsToday').textContent = data.steps_today || '0';
+                document.getElementById('caloriesBurned').textContent = data.calories_burned || '0';
+                document.getElementById('workoutMinutes').textContent = data.workout_minutes || '0';
+                document.getElementById('sleepLastNight').textContent = (data.sleep_hours || '0') + ' hrs';
+
+                console.log('Dashboard data loaded:', data);
+            } catch (error) {
+                console.error('Error fetching dashboard stats:', error);
+                // No manual input form - stats will be updated by workout timer
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../js/workout_cluster_charts.js"></script>
+    <script src="../js/notifications.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let workoutTimer = null;
+            let workoutStartTime = null;
+            let totalWorkoutMilliseconds = 0;
+            const timerDisplay = document.getElementById('workoutTimerDisplay');
+            const timerBtn = document.getElementById('workoutTimerBtn');
+            const resetBtn = document.getElementById('resetTimerBtn');
+            const caloriesDisplay = document.getElementById('caloriesDisplay');
+
+            // Chart.js chart instance
+            let workoutChartInstance = null;
+            let caloriesChartInstance = null;
+            let workoutMinutesChartInstance = null;
+
+            const intervalSelect = document.getElementById('intervalSelect');
+
+            function formatTime(milliseconds) {
+                const totalSeconds = Math.floor(milliseconds / 1000);
+                const hrs = Math.floor(totalSeconds / 3600);
+                const mins = Math.floor((totalSeconds % 3600) / 60);
+                const secs = totalSeconds % 60;
+                // Show milliseconds as two digits
+                const ms = Math.floor((milliseconds % 1000) / 10);
+                return `${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}.${ms.toString().padStart(2, '0')}`;
+            }
+
+            function calculateCaloriesBurned(seconds) {
+                const weightLbs = window.currentProfile?.weight || 154;
+                const weightKg = weightLbs / 2.20462;
+                const durationHours = seconds / 3600;
+                const MET = 6;
+                return MET * weightKg * durationHours;
+            }
+
+            function updateDisplays() {
+                const currentMilliseconds = workoutStartTime ? (Date.now() - workoutStartTime) : 0;
+                const totalMilliseconds = totalWorkoutMilliseconds + currentMilliseconds;
+
+                timerDisplay.textContent = formatTime(totalMilliseconds);
+
+                const totalSeconds = Math.floor(totalMilliseconds / 1000);
+                const caloriesBurned = calculateCaloriesBurned(totalSeconds);
+                document.getElementById('caloriesBurned').textContent = Math.round(caloriesBurned);
+                caloriesDisplay.textContent = `${Math.round(caloriesBurned)} cal`;
+
+                // Show workout time in minutes only (no seconds)
+                const workoutMinutes = Math.round(totalSeconds / 60);
+                document.getElementById('workoutMinutes').innerHTML = `${workoutMinutes}<small> min</small>`;
+            }
+
+            timerBtn.addEventListener('click', () => {
+                if (!workoutTimer) {
+                    // Start or resume timer
+                    workoutStartTime = Date.now();
+                    workoutTimer = setInterval(() => {
+                        updateDisplays();
+                    }, 10);
+                    timerBtn.textContent = 'Stop Workout Timer';
+                    timerBtn.classList.remove('btn-outline-success');
+                    timerBtn.classList.add('btn-danger');
+                    resetBtn.style.display = 'inline-block';
+                    saveWorkoutBtn.style.display = 'none';
+                } else {
+                    // Pause timer - save elapsed time but do NOT save workout stats automatically
+                    totalWorkoutMilliseconds += (Date.now() - workoutStartTime);
+                    clearInterval(workoutTimer);
+                    workoutTimer = null;
+                    workoutStartTime = null;
+                    timerBtn.textContent = 'Resume Workout Timer';
+                    timerBtn.classList.remove('btn-danger');
+                    timerBtn.classList.add('btn-outline-success');
+                    saveWorkoutBtn.style.display = 'inline-block';
+                }
+            });
+
+            resetBtn.addEventListener('click', () => {
+                if (workoutTimer) {
+                    clearInterval(workoutTimer);
+                    workoutTimer = null;
+                    workoutStartTime = null;
+                }
+                totalWorkoutMilliseconds = 0;
+                timerDisplay.textContent = '00:00:00.00';
+                caloriesDisplay.textContent = '0 cal';
+                document.getElementById('caloriesBurned').textContent = '0';
+                document.getElementById('workoutMinutes').textContent = '0';
+                timerBtn.textContent = 'Start Workout Timer';
+                timerBtn.classList.remove('btn-danger');
+                timerBtn.classList.add('btn-outline-success');
+                resetBtn.style.display = 'none';
+                saveWorkoutBtn.style.display = 'none';
+            });
+
+            // Initialize displays
+            updateDisplays();
+
+            // Save workout stats to backend
+            async function saveWorkoutStats(duration, calories) {
+                try {
+                    const response = await fetch('../backend/update_workout_stats.php', {
+                        method: 'POST',
+                        credentials: 'include',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ duration, calories })
+                    });
+                    const result = await response.json();
+                    if (result.success) {
+                        console.log('Workout stats saved:', result.message);
+                        // Refresh charts and table after saving
+                        fetchWorkoutStats();
+                        alert('Workout data saved successfully.');
+                        saveWorkoutBtn.style.display = 'none';
+                    } else {
+                        console.error('Failed to save workout stats:', result.error);
+                        alert('Failed to save workout data.');
+                    }
+                } catch (error) {
+                    console.error('Error saving workout stats:', error);
+                    alert('Error saving workout data.');
+                }
+            }
+
+            // Fetch workout stats data and render chart and table
+            async function fetchWorkoutStats(interval = 'daily') {
+                try {
+                    const response = await fetch(`../backend/get_workout_stats.php?interval=${interval}`, {
+                        method: 'GET',
+                        credentials: 'include'
+                    });
+                    const result = await response.json();
+                    if (result.success) {
+                        const data = result.data;
+                        renderCharts(data);
+                        renderWorkoutTable(data);
+                    } else {
+                        console.error('Failed to fetch workout stats:', result.error);
+                    }
+                } catch (error) {
+                    console.error('Error fetching workout stats:', error);
+                }
+            }
+
+            // Render separate line charts for calories and workout minutes
+            function renderCharts(data) {
+                const sortedData = data.sort((a, b) => new Date(a.interval_start_date) - new Date(b.interval_start_date));
+                const labels = sortedData.map(d => d.interval_start_date);
+                const caloriesData = sortedData.map(d => d.total_calories);
+                const workoutMinutesData = sortedData.map(d => d.total_duration);
+
+                // Destroy existing charts if any
+                if (caloriesChartInstance) caloriesChartInstance.destroy();
+                if (workoutMinutesChartInstance) workoutMinutesChartInstance.destroy();
+
+                // Calories Burned Chart
+                const ctxCalories = document.getElementById('caloriesChart').getContext('2d');
+                caloriesChartInstance = new Chart(ctxCalories, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Calories Burned',
+                            data: caloriesData,
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                            fill: true,
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: 'Date'
+                                }
+                            },
+                            y: {
+                                title: {
+                                    display: true,
+                                    text: 'Calories'
+                                },
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+
+                // Workout Minutes Chart
+                const ctxWorkout = document.getElementById('workoutChart').getContext('2d');
+                workoutMinutesChartInstance = new Chart(ctxWorkout, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Workout Minutes',
+                            data: workoutMinutesData,
+                            borderColor: 'rgba(255, 99, 132, 1)',
+                            backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                            fill: true,
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: 'Date'
+                                }
+                            },
+                            y: {
+                                title: {
+                                    display: true,
+                                    text: 'Minutes'
+                                },
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Render workout data table with save option
+            function renderWorkoutTable(data) {
+                const containerId = 'workoutDataTableContainer';
+                let container = document.getElementById(containerId);
+                if (!container) {
+                    container = document.createElement('div');
+                    container.id = containerId;
+                    container.className = 'row mt-4';
+                    container.innerHTML = `
+                        <div class="col-12">
+                            <h3>Saved Workout Data</h3>
+                            <table class="table table-striped" id="savedWorkoutTable">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Duration (min)</th>
+                                        <th>Calories Burned</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="savedWorkoutTableBody"></tbody>
+                            </table>
+                            <button id="saveWorkoutDataBtn" class="btn btn-primary mt-3">Save Current Workout Data</button>
+                        </div>
+                    `;
+                    document.querySelector('#dashboard .container-fluid').appendChild(container);
+
+                    // Add event listener for save button
+                    document.getElementById('saveWorkoutDataBtn').addEventListener('click', saveCurrentWorkoutData);
+                }
+
+                const tbody = document.getElementById('savedWorkoutTableBody');
+                tbody.innerHTML = '';
+                data.forEach(session => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${session.interval_start_date || session.workout_date}</td>
+                        <td>${session.total_duration || session.duration}</td>
+                        <td>${session.total_calories || session.calories_burned}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            // Save current workout data to backend
+            async function saveCurrentWorkoutData() {
+                const duration = Math.round(totalWorkoutMilliseconds / 60000); // minutes
+                const calories = Math.round(calculateCaloriesBurned(duration * 60));
+                const currentDate = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+
+                try {
+                    const response = await fetch('../backend/update_workout_stats.php', {
+                        method: 'POST',
+                        credentials: 'include',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ duration, calories, workout_date: currentDate })
+                    });
+                    const result = await response.json();
+                    if (result.success) {
+                        alert('Workout data saved successfully.');
+                        fetchWorkoutStats(intervalSelect.value);
+                    } else {
+                        alert('Failed to save workout data.');
+                    }
+                } catch (error) {
+                    alert('Error saving workout data.');
+                    console.error('Error saving workout data:', error);
+                }
+            }
+
+            // Fetch and render charts on interval change
+            intervalSelect.addEventListener('change', () => {
+                fetchWorkoutStats(intervalSelect.value);
+            });
+
+            // Initial fetch with default interval
+            fetchWorkoutStats(intervalSelect.value);
+        });
+    </script>
+<script>
+    // Fetch today's tasks and update dashboard
+    async function fetchTodayTasks() {
+        try {
+            const response = await fetch('../backend/daily_tasks.php', {
+                method: 'GET',
+                credentials: 'include'
+            });
+            const result = await response.json();
+            if (result.tasks) {
+                const incompleteTasks = result.tasks.filter(t => t.is_completed == 0);
+                const taskCount = incompleteTasks.length;
+                const taskSummary = taskCount > 0 ? `${taskCount} task${taskCount > 1 ? 's' : ''} pending today` : 'No pending tasks today';
+                document.getElementById('todayTaskSummary').textContent = taskSummary;
+            } else {
+                document.getElementById('todayTaskSummary').textContent = 'No task data';
+            }
+        } catch (error) {
+            console.error('Error fetching today tasks:', error);
+            document.getElementById('todayTaskSummary').textContent = 'Error loading tasks';
+        }
+    }
+
+    // Update today's workout summary in dashboard
+    async function updateTodayWorkoutSummary() {
+        try {
+            const response = await fetch('../backend/get_dashboard_stats.php', {
+                method: 'GET',
+                credentials: 'include'
+            });
+            const data = await response.json();
+            if (data.workout_minutes && data.calories_burned) {
+                const summary = `Workout: ${data.workout_minutes} min, ${data.calories_burned} cal`;
+                document.getElementById('todayWorkoutSummary').textContent = summary;
+            } else {
+                document.getElementById('todayWorkoutSummary').textContent = 'No workout data today';
+            }
+        } catch (error) {
+            console.error('Error fetching today workout summary:', error);
+            document.getElementById('todayWorkoutSummary').textContent = 'Error loading workout';
+        }
+    }
+
+    // Call these functions on page load and after dashboard stats load
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchTodayTasks();
+        updateTodayWorkoutSummary();
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+/* --- Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap');
+
+/* --- Custom Variables for Theming --- */
+:root {
+    --primary-bg: #f4f7f9;
+    --sidebar-bg: #1c2541;
+    --primary-text: #0b132b;
+    --secondary-text: #6c757d;
+    --accent-color: #3a86ff;
+    --accent-hover: #2a6fdb;
+    --light-card-bg: #ffffff;
+    --shadow-color: rgba(0, 0, 0, 0.07);
+    --shadow-hover: rgba(0, 0, 0, 0.12);
+    --sidebar-width: 260px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--primary-text);
+    overflow-x: hidden;
+}
+
+/* --- Main Layout: Sidebar and Content --- */
+#wrapper {
+    display: flex;
+}
+
+#sidebar-wrapper {
+    width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    min-height: 100vh;
+    transition: margin-left 0.3s ease-in-out;
+}
+
+.sidebar-heading {
+    color: var(--light-card-bg);
+    font-family: 'Roboto', sans-serif;
+    padding: 1.5rem 1rem;
+    font-size: 1.2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.list-group-item {
+    border: none;
+    padding: 18px 25px;
+    font-size: 1.05rem;
+    color: #a4b0be;
+    background-color: transparent;
+    transition: background-color 0.3s ease, color 0.3s ease, border-left-color 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.list-group-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--light-card-bg);
+    border-left: 4px solid var(--accent-color);
+}
+
+.list-group-item.active {
+    background-color: var(--accent-color);
+    color: var(--light-card-bg) !important;
+    font-weight: 600;
+}
+
+.list-group-item .bi {
+    font-size: 1.3rem;
+    margin-right: 15px;
+    vertical-align: middle;
+}
+
+#page-content-wrapper {
+    flex-grow: 1;
+    padding: 2.5rem;
+    width: calc(100% - var(--sidebar-width));
+}
+
+/* --- General Section & Card Styling --- */
+.page-section {
+    display: none;
+}
+.page-section.active {
+    display: block;
+    animation: fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: var(--primary-text);
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px var(--shadow-color);
+  background-color: var(--light-card-bg);
+}
+
+/* --- Dashboard Stat Card --- */
+.stat-card {
+    background-color: var(--light-card-bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px var(--shadow-color);
+    padding: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px var(--shadow-hover);
+}
+
+.stat-card h3 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary-text);
+}
+
+.stat-card p {
+    color: var(--secondary-text);
+    margin-top: 5px;
+}
+
+.stat-card i {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    background-color: #eaf2ff; /* Light accent background */
+    padding: 15px;
+    border-radius: 50%;
+}
+
+/* --- Utility & Forms --- */
+.btn-primary {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    padding: 10px 25px;
+    font-weight: 500;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+/* --- Responsive Design --- */
+.navbar-toggler {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1050;
+    border: none;
+}
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 1040;
+}
+
+@media (max-width: 992px) {
+    #sidebar-wrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 1045;
+        margin-left: calc(-1 * var(--sidebar-width));
+    }
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: 0;
+    }
+    #wrapper.toggled .sidebar-overlay {
+        display: block;
+    }
+    #page-content-wrapper {
+        width: 100%;
+        margin-left: 0;
+    }
+}

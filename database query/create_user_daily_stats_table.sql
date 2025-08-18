@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS user_daily_stats (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    date DATE NOT NULL,
+    steps_today INT DEFAULT 0,
+    sleep_hours DECIMAL(3,1) DEFAULT 0.0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users2(id) ON DELETE CASCADE,
+    UNIQUE KEY unique_user_date (user_id, date)
+);

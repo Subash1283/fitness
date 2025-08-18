@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorie Calculator - FitnessHub</title>
+    
+    <!-- Bootstrap CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .calorie-form {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .calorie-result {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .activity-level {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .activity-level:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        
+        .activity-level input[type="radio"] {
+            margin-right: 10px;
+        }
+        
+        .calorie-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .macro-card {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="text-center mb-4">Daily Calorie Calculator</h1>
+                <p class="text-center text-muted mb-5">Calculate your daily calorie needs based on age, weight, height, and activity level</p>
+                
+                <div class="calorie-form">
+                    <form id="calorieCalculatorForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="age" class="form-label">Age (years)</label>
+                                <input type="number" class="form-control" id="age" min="15" max="100" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="gender" class="form-label">Gender</label>
+                                <select class="form-select" id="gender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="weight" class="form-label">Weight (kg)</label>
+                                <input type="number" class="form-control" id="weight" min="30" max="300" step="0.1" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="height" class="form-label">Height (cm)</label>
+                                <input type="number" class="form-control" id="height" min="100" max="250" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Activity Level</label>
+                            <div class="activity-level">
+                                <input type="radio" name="activity" value="1.2" id="sedentary" required>
+                                <label for="sedentary">Sedentary (little or no exercise)</label>
+                            </div>
+                            <div class="activity-level">
+                                <input type="radio" name="activity" value="1.375" id="light">
+                                <label for="light">Lightly active (light exercise 1-3 days/week)</label>
+                            </div>
+                            <div class="activity-level">
+                                <input type="radio" name="activity" value="1.55" id="moderate">
+                                <label for="moderate">Moderately active (moderate exercise 3-5 days/week)</label>
+                            </div>
+                            <div class="activity-level">
+                                <input type="radio" name="activity" value="1.725" id="active">
+                                <label for="active">Very active (hard exercise 6-7 days/week)</label>
+                            </div>
+                            <div class="activity-level">
+                                <input type="radio" name="activity" value="1.9" id="extra">
+                                <label for="extra">Extra active (very hard exercise, physical job)</label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-light w-100 py-3">
+                            <i class="bi bi-calculator me-2"></i>Calculate Daily Calories
+                        </button>
+                    </form>
+                </div>
+                
+                <div id="calorieResults" class="calorie-result" style="display: none;">
+                    <h3 class="text-center mb-3">Your Daily Calorie Needs</h3>
+                    <div id="calorieBreakdown"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('calorieCalculatorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const age = parseInt(document.getElementById('age').value);
+            const gender = document.getElementById('gender').value;
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const activityLevel = parseFloat(document.querySelector('input[name="activity"]:checked').value);
+            
+            // Calculate BMR (Basal Metabolic Rate)
+            let bmr;
+            if (gender === 'male') {
+                bmr = 88.362 + (13.397 * weight) + (4.799 * height) - (5.677 * age);
+            } else {
+                bmr = 447.593 + (9.247 * weight) + (3.098 * height) - (4.330 * age);
+            }
+            
+            // Calculate TDEE (Total Daily Energy Expenditure)
+            const tdee = bmr * activityLevel;
+            
+            // Calculate macros
+            const protein = (weight * 2.2).toFixed(1); // 2.2g per kg body weight
+            const fat = (tdee * 0.25 / 9).toFixed(1); // 25% of calories from fat
+            const carbs = ((tdee - (protein * 4) - (fat * 9)) / 4).toFixed(1); // Remaining calories from carbs
+            
+            // Display results
+            const resultsDiv = document.getElementById('calorieBreakdown');
+            resultsDiv.innerHTML = `
+                <div class="text-center mb-4">
+                    <h4>Daily Calorie Target: <span class="text-primary">${Math.round(tdee)} kcal</span></h4>
+                </div>
+                
+                <div class="calorie-breakdown">
+                    <div class="macro-card">
+                        <h5>Protein</h5>
+                        <p>${protein}g</p>
+                        <small>${Math.round(protein * 4)} kcal</small>
+                    </div>
+                    <div class="macro-card">
+                        <h5>Carbs</h5>
+                        <p>${carbs}g</p>
+                        <small>${Math.round(carbs * 4)} kcal</small>
+                    </div>
+                    <div class="macro-card">
+                        <h5>Fat</h5>
+                        <p>${fat}g</p>
+                        <small>${Math.round(fat * 9)} kcal</small>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <h5>Recommendations:</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Drink at least 8 glasses of water daily</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Include lean proteins in every meal</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Track your calories using our food nutrition tool</li>
+                        <li><i class="bi bi-check-circle text-success me-2"></i>Adjust intake based on your fitness goals</li>
+                    </ul>
+                </div>
+            `;
+            
+            document.getElementById('calorieResults').style.display = 'block';
+        });
+    </script>
+</body>
+</html>

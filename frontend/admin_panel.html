@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitnessHub Admin Panel</title>
+
+  <!-- Bootstrap CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../css/adminpanel.css" />
+    <script src="js/notifications.js"></script>
+<body>
+  <div id="wrapper">
+    <!-- Mobile Menu Toggle Button -->
+    <button class="navbar-toggler d-lg-none" type="button" id="menu-toggle">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Sidebar -->
+    <div id="sidebar-wrapper" class="sidebar-collapsible">
+      <div class="sidebar-heading text-center fw-bold text-uppercase">
+        <i class="bi bi-shield-check me-2"></i>Admin Panel
+      </div>
+      <div class="list-group list-group-flush my-3">
+        <a href="#dashboard" class="list-group-item active"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+        <a href="#users" class="list-group-item"><i class="bi bi-people-fill me-2"></i>Manage Users</a>
+        <a href="#notifications" class="list-group-item"><i class="bi bi-bell-fill me-2"></i>Send Notifications</a>
+        <a href="#" id="logoutBtn" class="list-group-item text-danger mt-auto"><i class="bi bi-box-arrow-left me-2"></i>Logout</a>
+      </div>
+    </div>
+
+    <!-- Page Content -->
+    <div id="page-content-wrapper">
+      <div class="container-fluid">
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="page-section active">
+          <h2 class="section-title">Admin Dashboard</h2>
+          <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+              <div class="stat-card d-flex justify-content-between align-items-center">
+                <div><h3 id="totalUsers">0</h3><p>Total Users</p></div>
+                <i class="bi bi-people-fill"></i>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div class="stat-card d-flex justify-content-between align-items-center">
+                <div><h3 id="verifiedUsers">0</h3><p>Verified</p></div>
+                <i class="bi bi-person-check-fill"></i>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div class="stat-card d-flex justify-content-between align-items-center">
+                <div><h3 id="approvedUsers">0</h3><p>Approved</p></div>
+                <i class="bi bi-person-badge"></i>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <div class="stat-card d-flex justify-content-between align-items-center">
+                <div><h3 id="pendingUsers">0</h3><p>Pending</p></div>
+                <i class="bi bi-person-exclamation"></i>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Manage Users Section -->
+        <section id="users" class="page-section">
+          <h2 class="section-title">Manage Users</h2>
+          <div class="card">
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                  <thead>
+                    <tr>
+                      <th>id</th>
+                      <th>username</th>
+                      <th>email</th>
+                      <th>age</th>
+                      <th>weight</th>
+                      <th>gender</th>
+                      <th>Status</th>
+                      <th>Verified</th>
+                      <th>Approved</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="usersTableBody">
+                    <tr><td colspan="10" class="text-center">Loading...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Send Notifications Section -->
+        <section id="notifications" class="page-section">
+          <h2 class="section-title">Send Notifications</h2>
+          <div class="card">
+            <div class="card-body">
+              <form id="notificationForm">
+                <div class="mb-3">
+                  <label for="notificationTarget" class="form-label">Send To:</label>
+                  <select class="form-select" id="notificationTarget" required>
+                    <option value="">Select target...</option>
+                    <option value="all">All Users</option>
+                    <option value="specific">Specific User</option>
+                  </select>
+                </div>
+                
+                <div class="mb-3" id="specificUserContainer" style="display: none;">
+                  <label for="specificUserId" class="form-label">User ID:</label>
+                  <input type="number" class="form-control" id="specificUserId" min="1">
+                </div>
+                
+                <div class="mb-3">
+                  <label for="notificationType" class="form-label">Notification Type:</label>
+                  <select class="form-select" id="notificationType" required>
+                    <option value="">Select type...</option>
+                    <option value="admin">Admin Message</option>
+                    <option value="workout">Workout Reminder</option>
+                    <option value="diet">Diet Reminder</option>
+                    <option value="system">System Notification</option>
+                  </select>
+                </div>
+                
+                <div class="mb-3">
+                  <label for="notificationTitle" class="form-label">Title:</label>
+                  <input type="text" class="form-control" id="notificationTitle" required>
+                </div>
+                
+                <div class="mb-3">
+                  <label for="notificationMessage" class="form-label">Message:</label>
+                  <textarea class="form-control" id="notificationMessage" rows="4" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Send Notification</button>
+                <div id="notificationStatus" class="mt-3"></div>
+              </form>
+            </div>
+          </div>
+          
+          <!-- Automation Settings -->
+          <div class="card mt-4">
+            <div class="card-body">
+              <h5 class="card-title">Automation Settings</h5>
+              <form id="automationForm">
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label for="workoutReminderTime" class="form-label">Daily Workout Reminder Time:</label>
+                      <input type="time" class="form-control" id="workoutReminderTime" value="09:00">
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="mb-3">
+                      <label for="dietReminderTime" class="form-label">Daily Diet Reminder Time:</label>
+                      <input type="time" class="form-control" id="dietReminderTime" value="18:00">
+                    </div>
+                  </div>
+                </div>
+                
+                <button type="button" class="btn btn-success" id="saveAutomationBtn">Save Automation Settings</button>
+                <button type="button" class="btn btn-warning" id="testAutomationBtn">Test Automation</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin_users.js"></script>
+</body>
+</html>

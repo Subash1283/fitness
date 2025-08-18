@@ -1,0 +1,210 @@
+[
+  {
+    "name": "Push-Up",
+    "gifUrl": "images/pushup.jpg",
+    "target": "chest",
+    "equipment": "body weight",
+    "description": "Start in a plank position with your hands shoulder-width apart. Lower your body until your chest nearly touches the floor, then push back up.",
+    "tutorial": "https://youtu.be/Q7cPaJZoOng"
+  },
+  {
+    "name": "Bench Press",
+    "gifUrl": "images/bench_press.webp",
+    "target": "chest",
+    "equipment": "barbell",
+    "description": "Lie on a bench with feet flat on the floor. Lower the barbell to your chest, then press it back up until your arms are straight.",
+    "tutorial": "https://youtu.be/sIjdDfwsxUw"
+  },
+  {
+    "name": "Pull-Up",
+    "gifUrl": "images/pullup.webp",
+    "target": "back",
+    "equipment": "body weight",
+    "description": "Grab the pull-up bar with palms facing away. Pull your body up until your chin is above the bar, then lower back down.",
+    "tutorial": "https://www.youtube.com/watch?v=HRV1zZ6v6xk"
+  },
+  {
+    "name": "Deadlift",
+    "gifUrl": "images/deadlift.jpg",
+    "target": "back",
+    "equipment": "barbell",
+    "description": "Stand with feet hip-width apart, barbell in front. Bend hips and knees to grab bar, then lift by extending hips and knees.",
+    "tutorial": "https://www.youtube.com/watch?v=ytGaGIn3SjE"
+  },
+  {
+    "name": "Bent Over Row",
+    "gifUrl": "images/bendrow.webp",
+    "target": "back",
+    "equipment": "barbell",
+    "description": "Bend at hips with barbell in hands. Pull barbell towards your lower chest, then lower it back down.",
+    "tutorial": "https://www.youtube.com/watch?v=GZbfZ033f74"
+  },
+  {
+    "name": "Lat Pulldown",
+    "gifUrl": "images/lat.jpg",
+    "target": "back",
+    "equipment": "machine",
+    "description": "Sit at lat pulldown machine. Pull the bar down to your chest, squeezing your back muscles, then slowly release.",
+    "tutorial": "https://www.youtube.com/watch?v=CAwf7n6Luuc"
+  },
+  {
+    "name": "Seated Cable Row",
+    "gifUrl": "images/seated.png",
+    "target": "back",
+    "equipment": "machine",
+    "description": "Sit at cable row machine. Pull the handle towards your torso, squeezing shoulder blades together, then release.",
+    "tutorial": "https://www.youtube.com/watch?v=GZbfZ033f74"
+  },
+  {
+    "name": "Cable Fly",
+    "gifUrl": "images/cable_fly.webp",
+    "target": "chest",
+    "equipment": "machine",
+    "description": "Stand between cable pulleys. Bring handles together in front of chest, then return.",
+    "tutorial": "https://www.youtube.com/watch?v=taI4XduLpTk"
+  },
+  {
+    "name": "Chest Dip",
+    "gifUrl": "images/chest_dip.jpeg",
+    "target": "chest",
+    "equipment": "body weight",
+    "description": "Use parallel bars. Lower body by bending elbows, then push back up.",
+    "tutorial": "https://youtu.be/uBgrmiPo6tE"
+  },
+  {
+    "name": "Squat",
+    "gifUrl": "images/squat.jpg",
+    "target": "upper legs",
+    "equipment": "body weight",
+    "description": "Stand with feet shoulder-width apart. Lower hips back and down as if sitting, then return to standing.",
+    "tutorial": "https://www.youtube.com/watch?v=aclHkVaku9U"
+  },
+  {
+    "name": "Lunges",
+    "gifUrl": "images/lunges.jpg",
+    "target": "upper legs",
+    "equipment": "body weight",
+    "description": "Step forward with one leg and lower hips until both knees are bent at 90 degrees. Push back to start.",
+    "tutorial": "https://www.youtube.com/watch?v=QOVaHwm-Q6U"
+  },
+  {
+    "name": "Leg Press",
+    "gifUrl": "images/leg_press.jpg",
+    "target": "upper legs",
+    "equipment": "machine",
+    "description": "Sit on leg press machine. Push platform away by extending legs, then return.",
+    "tutorial": "https://www.youtube.com/watch?v=IZxyjW7MPJQ"
+  },
+  {
+    "name": "Leg Curl",
+    "gifUrl": "images/leg_curl.webp",
+    "target": "upper legs",
+    "equipment": "machine",
+    "description": "Lie face down on leg curl machine. Curl legs towards buttocks, then release.",
+    "tutorial": "https://www.youtube.com/watch?v=1Tq3QdYUuHs"
+  },
+  {
+    "name": "Calf Raise",
+    "gifUrl": "images/calf_raise.jpg",
+    "target": "lower legs",
+    "equipment": "body weight",
+    "description": "Stand on edge of step. Raise heels as high as possible, then lower.",
+    "tutorial": "https://www.youtube.com/watch?v=YMmgqO8Jo-k"
+  },
+  {
+    "name": "Shoulder Press",
+    "gifUrl": "images/shoulder_press.jpg",
+    "target": "shoulders",
+    "equipment": "dumbbell",
+    "description": "Sit or stand with dumbbells at shoulder height. Press them overhead until arms are fully extended.",
+    "tutorial": "https://www.youtube.com/shorts/aedn4SSc3Ww?t=4&feature=share"
+  },
+  {
+    "name": "Lateral Raise",
+    "gifUrl": "images/lateral_raise.webp",
+    "target": "shoulders",
+    "equipment": "dumbbell",
+    "description": "Stand with dumbbells at your sides. Raise arms out to the sides until parallel to the floor, then lower.",
+    "tutorial": "https://youtu.be/R5nOAFH0aYI"
+  },
+  {
+    "name": "Front Raise",
+    "gifUrl": "images/front_raise.webp",
+    "target": "shoulders",
+    "equipment": "dumbbell",
+    "description": "Stand with dumbbells in front of thighs. Raise arms forward to shoulder height, then lower.",
+    "tutorial": "https://youtu.be/SP2_7u-DiJw?t=3"
+  },
+  {
+    "name": "Bicep Curl",
+    "gifUrl": "images/biceps_curl.jpg",
+    "target": "upper arms",
+    "equipment": "dumbbell",
+    "description": "Stand with dumbbells at your sides. Curl the weights up towards your shoulders, then lower.",
+    "tutorial": "https://youtu.be/TVflFTempWA"
+  },
+  {
+    "name": "Tricep Dip",
+    "gifUrl": "images/tricep_dip.webp",
+    "target": "upper arms",
+    "equipment": "body weight",
+    "description": "Use a bench or chair. Lower your body by bending elbows, then push back up.",
+    "tutorial": "https://www.youtube.com/watch?v=0326dy_-CzM"
+  },
+  {
+    "name": "Crunches",
+    "gifUrl": "images/crunches.jpg",
+    "target": "waist",
+    "equipment": "body weight",
+    "description": "Lie on your back with knees bent. Lift your shoulders off the floor using your abdominal muscles.",
+    "tutorial": "https://www.youtube.com/watch?v=Xyd_fa5zoEU"
+  },
+  {
+    "name": "Plank",
+    "gifUrl": "images/plank.jpg",
+    "target": "waist",
+    "equipment": "body weight",
+    "description": "Hold a push-up position with your forearms on the ground, keeping your body straight.",
+    "tutorial": "https://www.youtube.com/watch?v=pSHjTRCQxIw"
+  },
+  {
+    "name": "Russian Twist",
+    "gifUrl": "images/russian_twist.webp",
+    "target": "waist",
+    "equipment": "body weight",
+    "description": "Sit on the floor with knees bent. Twist your torso from side to side.",
+    "tutorial": "https://www.youtube.com/watch?v=wkD8rjkodUI"
+  },
+  {
+    "name": "Jumping Jacks",
+    "gifUrl": "images/jumping_jack.jpg",
+    "target": "cardio",
+    "equipment": "body weight",
+    "description": "Jump to a position with legs spread and hands overhead, then return.",
+    "tutorial": "https://www.youtube.com/watch?v=c4DAnQ6DtF8"
+  },
+  {
+    "name": "Burpees",
+    "gifUrl": "images/Burpees.jpeg",
+    "target": "cardio",
+    "equipment": "body weight",
+    "description": "From standing, drop into a squat, kick feet back, return to squat, then jump up.",
+    "tutorial": "https://www.youtube.com/watch?v=dZgVxmf6jkA"
+  },
+  {
+    "name": "Mountain Climbers",
+    "gifUrl": "images/mountain_climbers.jpg",
+    "target": "cardio",
+    "equipment": "body weight",
+    "description": "From plank position, alternate bringing knees to chest quickly.",
+    "tutorial": "https://www.youtube.com/watch?v=nmwgirgXLYM"
+  },
+  {
+    "name": "High Knees",
+    "gifUrl": "images/High_knee.webp",
+    "target": "cardio",
+    "equipment": "body weight",
+    "description": "Run in place bringing knees as high as possible.",
+    "tutorial": "https://www.youtube.com/watch?v=OAJ_J3EZkdY"
+  }
+]

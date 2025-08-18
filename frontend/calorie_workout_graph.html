@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Workout Clustering and Charts</title>
+  <style>
+    #workoutClusterInsightsContainer {
+      margin: 20px 0;
+    }
+    canvas {
+      max-width: 600px;
+      max-height: 300px;
+      margin: 20px auto;
+      display: block;
+    }
+  </style>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h2>Workout Cluster Insights</h2>
+  <div id="workoutClusterInsightsContainer"></div>
+
+  <h2>Workout Frequency</h2>
+  <canvas id="workoutFrequencyChart"></canvas>
+
+  <h2>Intensity Distribution</h2>
+  <canvas id="intensityDistributionChart"></canvas>
+
+  <h2>Calories Burned Trend</h2>
+  <canvas id="caloriesBurnedTrendChart"></canvas>
+
+  <h2>Workout Type Breakdown</h2>
+  <canvas id="workoutTypeBreakdownChart"></canvas>
+
+  <h2>Performance Metrics</h2>
+  <canvas id="performanceMetricsChart"></canvas>
+
+  <!-- Link to your external JS -->
+  <script src="workout-charts.js"></script>
+</body>
+</html>

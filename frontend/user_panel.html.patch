@@ -1,0 +1,244 @@
+<section id="workouts" class="page-section">
+                    <h2 class="section-title">Workout Explorer</h2>
+                    <div class="row mb-4">
+                        <div class="col-md-8 col-lg-6">
+                            <div class="input-group">
+                                <label class="input-group-text" for="bodyPartSelect"><i class="bi bi-person-check-fill"></i></label>
+                                <select id="bodyPartSelect" class="form-select">
+                                    <option selected>Choose a body part...</option>
+                                    <option value="chest">Chest</option>
+                                    <option value="back">Back</option>
+                                    <option value="cardio">Cardio</option>
+                                    <option value="shoulders">Shoulders</option>
+                                    <option value="upper arms">Upper Arms</option>
+                                    <option value="upper legs">Upper Legs</option>
+                                    <option value="waist">Waist (Abs)</option>
+                                </select>
+                                <button id="fetchWorkoutsBtn" class="btn btn-primary">Find</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="loader text-center my-5">
+                        <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+                    </div>
+                    <div id="workout-results" class="row g-4"></div>
+                </section>
+=======
+                <!-- Section: Workouts -->
+                <section id="workouts" class="page-section">
+                    <h2 class="section-title">Workout Explorer</h2>
+                    <div class="row mb-4">
+                        <div class="col-md-8 col-lg-6">
+                            <div class="input-group">
+                                <label class="input-group-text" for="bodyPartSelect"><i class="bi bi-person-check-fill"></i></label>
+                                <select id="bodyPartSelect" class="form-select">
+                                    <option selected>Choose a body part...</option>
+                                    <option value="chest">Chest</option>
+                                    <option value="back">Back</option>
+                                    <option value="cardio">Cardio</option>
+                                    <option value="shoulders">Shoulders</option>
+                                    <option value="upper arms">Upper Arms</option>
+                                    <option value="upper legs">Upper Legs</option>
+                                    <option value="waist">Waist (Abs)</option>
+                                </select>
+                                <button id="fetchWorkoutsBtn" class="btn btn-primary">Find</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interval selection for charts -->
+                    <div class="interval-selection mb-3">
+                        <label for="intervalSelect" class="form-label">Select Interval:</label>
+                        <select id="intervalSelect" class="form-select" style="width: 200px;">
+                            <option value="daily" selected>Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="yearly">Yearly</option>
+                        </select>
+                    </div>
+
+                    <div class="loader text-center my-5">
+                        <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>
+                    </div>
+                    <div id="workout-results" class="row g-4"></div>
+                </section>
+
+                <!-- Section: Food Nutrition Lookup -->
+                <section id="food-nutrition" class="page-section mt-4">
+                    <h2 class="section-title">Food Nutrition Lookup</h2>
+                    <div class="row mb-3">
+                        <div class="col-md-6 col-lg-4">
+                            <input type="text" id="foodNameInput" class="form-control" placeholder="Enter food name (e.g. rice)" />
+                        </div>
+                        <div class="col-md-2 col-lg-2">
+                            <button id="fetchNutritionBtn" class="btn btn-primary w-100">Get Nutrition Info</button>
+                        </div>
+                    </div>
+                    <div id="nutritionResult" class="mt-3"></div>
+                </section>
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        // DIET PLAN (Spoonacular)
+        document.getElementById('mealForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const timeFrame = document.getElementById("timeFrame").value;
+            const calories = document.getElementById("calories").value;
+            const diet = document.getElementById("diet") ? document.getElementById("diet").value : '';
+            const query = document.getElementById("query").value;
+
+            const url = `../backend/get_diet.php?fetchMeals=1&timeFrame=${timeFrame}&calories=${calories}&diet=${diet}&query=${encodeURIComponent(query)}`;
+
+            const resultsDiv = document.getElementById('results');
+            const loader = document.querySelector('#diet .loader');
+
+            loader.style.display = 'block';
+            resultsDiv.innerHTML = '';
+
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.mealPlan && data.mealPlan.length > 0) {
+                        resultsDiv.innerHTML = ''; // Clear previous results
+                        data.mealPlan.forEach(dayPlan => {
+                            resultsDiv.innerHTML += `<h4>Day ${dayPlan.day}</h4><div class="row g-4 mb-4">`;
+                            dayPlan.meals.forEach(meal => {
+                                resultsDiv.innerHTML += `
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="info-card api-card d-flex flex-column h-100">
+                                            <div class="card-body d-flex flex-column">
+                                                <h5 class="card-title">${meal.title}</h5>
+                                                <p>Servings: ${meal.servings}</p>
+                                                <p>Calories: ${meal.calories} kcal</p>
+                                                <p><strong>Nutrition:</strong> Protein: ${meal.protein} g, Fat: ${meal.fat} g, Carbs: ${meal.carbs} g</p>
+                                                <a href="${meal.sourceUrl}" target="_blank" class="btn btn-sm btn-outline-success mt-auto">View Recipe</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            });
+                            resultsDiv.innerHTML += `</div>`;
+                        });
+                    } else {
+                        resultsDiv.innerHTML = `<div class="alert alert-danger">No meal plan found. Please try different inputs.</div>`;
+                    }
+                })
+                .catch(error => {
+                    console.error("Meal plan fetch error:", error);
+                    resultsDiv.innerHTML = `<div class="alert alert-danger">API error occurred.</div>`;
+                })
+                .finally(() => {
+                    loader.style.display = 'none';
+                });
+        });
+
+        // Removed food nutrition form event listener as per user request
+    });
+=======
+        // DIET PLAN (Spoonacular)
+        document.getElementById('mealForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const timeFrame = document.getElementById("timeFrame").value;
+            const calories = document.getElementById("calories").value;
+            const diet = document.getElementById("diet") ? document.getElementById("diet").value : '';
+            const query = document.getElementById("query").value;
+
+            const url = `../backend/get_diet.php?fetchMeals=1&timeFrame=${timeFrame}&calories=${calories}&diet=${diet}&query=${encodeURIComponent(query)}`;
+
+            const resultsDiv = document.getElementById('results');
+            const loader = document.querySelector('#diet .loader');
+
+            loader.style.display = 'block';
+            resultsDiv.innerHTML = '';
+
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.mealPlan && data.mealPlan.length > 0) {
+                        resultsDiv.innerHTML = ''; // Clear previous results
+                        data.mealPlan.forEach(dayPlan => {
+                            resultsDiv.innerHTML += `<h4>Day ${dayPlan.day}</h4><div class="row g-4 mb-4">`;
+                            dayPlan.meals.forEach(meal => {
+                                resultsDiv.innerHTML += `
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="info-card api-card d-flex flex-column h-100">
+                                            <div class="card-body d-flex flex-column">
+                                                <h5 class="card-title">${meal.title}</h5>
+                                                <p>Servings: ${meal.servings}</p>
+                                                <p>Calories: ${meal.calories} kcal</p>
+                                                <p><strong>Nutrition:</strong> Protein: ${meal.protein} g, Fat: ${meal.fat} g, Carbs: ${meal.carbs} g</p>
+                                                <a href="${meal.sourceUrl}" target="_blank" class="btn btn-sm btn-outline-success mt-auto">View Recipe</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            });
+                            resultsDiv.innerHTML += `</div>`;
+                        });
+                    } else {
+                        resultsDiv.innerHTML = `<div class="alert alert-danger">No meal plan found. Please try different inputs.</div>`;
+                    }
+                })
+                .catch(error => {
+                    console.error("Meal plan fetch error:", error);
+                    resultsDiv.innerHTML = `<div class="alert alert-danger">API error occurred.</div>`;
+                })
+                .finally(() => {
+                    loader.style.display = 'none';
+                });
+        });
+
+        // Food Nutrition Lookup
+        document.getElementById('fetchNutritionBtn').addEventListener('click', async () => {
+            const foodName = document.getElementById('foodNameInput').value.trim();
+            const resultDiv = document.getElementById('nutritionResult');
+
+            if (!foodName) {
+                resultDiv.innerHTML = `<div class="alert alert-warning">Please enter a food name.</div>`;
+                return;
+            }
+
+            resultDiv.innerHTML = `<div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div>`;
+
+            try {
+const response = await fetch(`../backend/get_food_nutrition.php?query=${encodeURIComponent(foodName)}`);
+
+                if (!response.ok) {
+                    if (response.status === 404) {
+                        resultDiv.innerHTML = `<div class="alert alert-danger">Food item not found.</div>`;
+                    } else {
+                        resultDiv.innerHTML = `<div class="alert alert-danger">Failed to fetch nutrition data.</div>`;
+                    }
+                    return;
+                }
+                const data = await response.json();
+
+resultDiv.innerHTML = `
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title text-capitalize">${data.food}</h5>
+            <p><strong>Calories:</strong> ${data.calories} kcal</p>
+            <p><strong>Protein:</strong> ${data.protein} g</p>
+            <p><strong>Fat:</strong> ${data.fat} g</p>
+            <p><strong>Carbohydrates:</strong> ${data.carbs} g</p>
+            ${data.diet_plan ? `
+            <hr>
+            <p><strong>Diet Plan Category:</strong> ${data.diet_plan.category_name}</p>
+            <p><strong>When to Eat:</strong> ${data.diet_plan.when_to_eat}</p>
+            <p><strong>Recommended Foods:</strong></p>
+            <ul>
+                ${data.diet_plan.foods.map(food => `<li>${food}</li>`).join('')}
+            </ul>
+            ` : ''}
+        </div>
+    </div>
+`
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="alert alert-danger">Error fetching nutrition data.</div>`;
+            }
+        });
+
+        // Removed food nutrition form event listener as per user request
+    });
