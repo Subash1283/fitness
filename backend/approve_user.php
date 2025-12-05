@@ -24,12 +24,10 @@ try {
     $stmt->bind_param("i", $userId);
     
     if ($stmt->execute()) {
-        // Send notification to user
-        $notificationStmt = $conn->prepare("INSERT INTO notifications (user_id, title, message, type, is_read, created_at) VALUES (?, ?, ?, 'admin', 0, NOW())");
-        $title = "Account Approved";
-        $message = "Your account has been approved by the admin.";
-        $notificationStmt->bind_param("iss", $userId, $title, $message);
-        $notificationStmt->execute();
+        // Send notification to user using the service
+        require_once 'notification_service.php';
+        $service = new NotificationService($conn);
+        $service->sendNotification($userId, "Account Approved", "Your account has been approved by the admin.", 'admin');
         
         echo json_encode(['success' => true, 'message' => 'User approved successfully']);
     } else {

@@ -1,6 +1,10 @@
 <?php
-header('Content-Type: application/json');
-require_once 'db.php';
+// header('Content-Type: application/json');
+// header('Cache-Control: no-cache, no-store, must-revalidate');
+// header('Pragma: no-cache');
+// header('Expires: 0');
+// require_once 'db.php';
+// require_once 'notification_service.php';
 
 session_start();
 
@@ -26,41 +30,21 @@ try {
     }
 
     $conn->begin_transaction();
+    $service = new NotificationService($conn);
 
     if ($target === 'all') {
-        // Send to all users
-        $result = $conn->query("SELECT id FROM users2");
-        $successCount = 0;
-        
-        while ($row = $result->fetch_assoc()) {
-            $stmt = $conn->prepare("INSERT INTO notifications (user_id, title, message, type, is_read, created_at) VALUES (?, ?, ?, ?, 0, NOW())");
-            $stmt->bind_param("isss", $row['id'], $title, $message, $type);
-            if ($stmt->execute()) {
-                $successCount++;
-            }
-        }
+        // Send to all users using the service
+    error_log("Sending notification: title='$title', message='$message', type='$type'");
+    $successCount = $service->sendNotificationToAll($title, $message, $type);
         
         $conn->commit();
         echo json_encode(['success' => true, 'message' => "Notification sent to $successCount users"]);
         
     } elseif ($target === 'specific' && !empty($userId)) {
-        // Send to specific user
+        // Send to specific user using the service
         $userId = intval($userId);
         
-        // Check if user exists
-        $check = $conn->prepare("SELECT id FROM users2 WHERE id = ?");
-        $check->bind_param("i", $userId);
-        $check->execute();
-        $result = $check->get_result();
-        
-        if ($result->num_rows === 0) {
-            throw new Exception("User not found");
-        }
-        
-        $stmt = $conn->prepare("INSERT INTO notifications (user_id, title, message, type, is_read, created_at) VALUES (?, ?, ?, ?, 0, NOW())");
-        $stmt->bind_param("isss", $userId, $title, $message, $type);
-        
-        if ($stmt->execute()) {
+        if ($service->sendNotificationToUser($userId, $title, $message, $type)) {
             $conn->commit();
             echo json_encode(['success' => true, 'message' => 'Notification sent successfully']);
         } else {

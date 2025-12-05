@@ -218,5 +218,18 @@ function getIntensityLevel($duration, $calories) {
     return 'High Intensity';
 }
 
+function getDietRecommendations($intensityLevel) {
+    switch ($intensityLevel) {
+        case 'Low Intensity':
+            return 'Focus on balanced meals with moderate carbs and proteins. Include fruits and vegetables.';
+        case 'Medium Intensity':
+            return 'Incorporate lean proteins, whole grains, and healthy fats. Stay hydrated.';
+        case 'High Intensity':
+            return 'Increase protein intake and consider complex carbs for energy. Include recovery foods post-workout.';
+        default:
+            return 'Consult a nutritionist for personalized advice.';
+    }
+}
+
 $conn->close();
 ?>

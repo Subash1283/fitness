@@ -108,11 +108,11 @@ try {
     echo json_encode(['success'=>false,'error'=>$e->getMessage()]);
 }
 
-// Send notification
-function sendNotification($userId,$title,$message){
+// Send notification with duplicate prevention
+function sendNotification($userId, $title, $message) {
     global $conn;
-    $stmt = $conn->prepare("INSERT INTO notifications (user_id,title,message,type,is_read,created_at) VALUES (?,?,?, 'admin',0,NOW())");
-    $stmt->bind_param("iss",$userId,$title,$message);
-    $stmt->execute();
+    require_once 'notification_service.php';
+    $service = new NotificationService($conn);
+    $service->sendNotification($userId, $title, $message, 'admin');
 }
 ?>

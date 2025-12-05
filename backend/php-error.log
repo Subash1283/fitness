@@ -97,3 +97,45 @@
 [18-Aug-2025 20:34:38 Europe/Berlin] Validation fields - username: kailey11, email: kaley@gmail.com, age: 27, weight: 78, gender: male
 [18-Aug-2025 20:34:38 Europe/Berlin] Gender value before bind_param: 'male'
 [18-Aug-2025 20:34:38 Europe/Berlin] Signup response: {"alertType":"success","alertText":"Signup successful. You can now log in."}
+[19-Aug-2025 08:30:24 Europe/Berlin] POST data: {"username":"Ailbaby11","email":"Alisha@gmail.com","age":"23","weight":"55","gender":"female","password":"Alisha@112233","confirm_password":"Alisha@112233"}
+[19-Aug-2025 08:30:24 Europe/Berlin] Validation fields - username: Ailbaby11, email: Alisha@gmail.com, age: 23, weight: 55, gender: female
+[19-Aug-2025 08:30:24 Europe/Berlin] Gender value before bind_param: 'female'
+[19-Aug-2025 08:30:24 Europe/Berlin] Signup response: {"alertType":"success","alertText":"Signup successful. You can now log in."}
+[22-Aug-2025 09:24:14 Europe/Berlin] POST data: {"username":"Subash1122","email":"xthasubas12@gmail.com","age":"15","weight":"50","gender":"male","password":"Subas@112233","confirm_password":"Subas@112233"}
+[22-Aug-2025 09:24:14 Europe/Berlin] Validation fields - username: Subash1122, email: xthasubas12@gmail.com, age: 15, weight: 50, gender: male
+[22-Aug-2025 09:24:14 Europe/Berlin] Gender value before bind_param: 'male'
+[22-Aug-2025 09:24:14 Europe/Berlin] Signup response: {"alertType":"success","alertText":"Signup successful. You can now log in."}
+[22-Aug-2025 22:16:40 Europe/Berlin] POST data: {"username":"rakesh12","email":"Rakesh@gmail.com","age":"16","weight":"55","gender":"male","password":"Rakesh@112233","confirm_password":"Rakesh@112233"}
+[22-Aug-2025 22:16:40 Europe/Berlin] Validation fields - username: rakesh12, email: Rakesh@gmail.com, age: 16, weight: 55, gender: male
+[22-Aug-2025 22:16:40 Europe/Berlin] Gender value before bind_param: 'male'
+[22-Aug-2025 22:16:40 Europe/Berlin] Signup response: {"alertType":"success","alertText":"Signup successful. You can now log in."}
+[01-Sep-2025 10:31:13 Europe/Berlin] POST data: {"username":"alishatamang12","email":"alisha22@gmail.com","age":"23","weight":"52","gender":"female","password":"Alisha@1122","confirm_password":"Alisha@1122"}
+[01-Sep-2025 10:31:13 Europe/Berlin] Validation fields - username: alishatamang12, email: alisha22@gmail.com, age: 23, weight: 52, gender: female
+[01-Sep-2025 10:31:14 Europe/Berlin] Gender value before bind_param: 'female'
+[01-Sep-2025 10:31:14 Europe/Berlin] Signup response: {"alertType":"success","alertText":"Signup successful. You can now log in."}
+[05-Dec-2025 06:38:56 Europe/Berlin] POST data: {"username":"Alisha11","email":"Alisha@gmail.com","age":"22","weight":"45","gender":"female","password":"Alisha@123","confirm_password":"Alisha@123"}
+[05-Dec-2025 06:38:56 Europe/Berlin] Validation fields - username: Alisha11, email: Alisha@gmail.com, age: 22, weight: 45, gender: female
+[05-Dec-2025 06:38:56 Europe/Berlin] Gender value before bind_param: 'female'
+[05-Dec-2025 06:38:56 Europe/Berlin] Signup response: {"alertType":"success","alertText":"Signup successful. You can now log in."}
+[05-Dec-2025 06:40:46 Europe/Berlin] POST data: {"username":"Alisha","email":"tamangalisha2002@gmail.com","age":"22","weight":"45","gender":"female","password":"Alisha@1122","confirm_password":"Alisha@1122"}
+[05-Dec-2025 06:40:46 Europe/Berlin] Validation fields - username: Alisha, email: tamangalisha2002@gmail.com, age: 22, weight: 45, gender: female
+[05-Dec-2025 06:40:46 Europe/Berlin] Gender value before bind_param: 'female'
+[05-Dec-2025 06:40:46 Europe/Berlin] Signup response: {"alertType":"success","alertText":"Signup successful. You can now log in."}
+[05-Dec-2025 06:57:54 Europe/Berlin] POST data: {"username":"alishatamang","email":"tamangalisha.lungba@gmail.com","age":"33","weight":"55","gender":"female","password":"Alisha@112233","confirm_password":"Alisha@112233"}
+[05-Dec-2025 06:57:54 Europe/Berlin] Validation fields - username: alishatamang, email: tamangalisha.lungba@gmail.com, age: 33, weight: 55, gender: female
+[05-Dec-2025 06:57:54 Europe/Berlin] Gender value before bind_param: 'female'
+[05-Dec-2025 06:57:54 Europe/Berlin] Signup response: {"alertType":"success","alertText":"Signup successful. You can now log in."}
+[05-Dec-2025 07:07:18 Europe/Berlin] POST data: {"username":"subas","email":"xthasubas@gmail.com","age":"22","weight":"66","gender":"male","password":"Alisha@1122","confirm_password":"Alisha@1122"}
+[05-Dec-2025 07:07:18 Europe/Berlin] Validation fields - username: subas, email: xthasubas@gmail.com, age: 22, weight: 66, gender: male
+[05-Dec-2025 07:07:18 Europe/Berlin] Gender value before bind_param: 'male'
+[05-Dec-2025 07:07:18 Europe/Berlin] Signup response: {"alertType":"success","alertText":"Signup successful. You can now log in."}
+[05-Dec-2025 07:08:59 Europe/Berlin] POST data: {"username":"rajeshdarling","email":"rajesh@gmail.com","age":"24","weight":"55","gender":"male","password":"Rajesh@1122","confirm_password":"Rajesh@1122"}
+[05-Dec-2025 07:08:59 Europe/Berlin] Validation fields - username: rajeshdarling, email: rajesh@gmail.com, age: 24, weight: 55, gender: male
+[05-Dec-2025 07:09:00 Europe/Berlin] Gender value before bind_param: 'male'
+[05-Dec-2025 07:09:00 Europe/Berlin] Signup response: {"alertType":"success","alertText":"Signup successful. You can now log in."}
+[05-Dec-2025 08:41:46 Europe/Berlin] POST data: {"username":"Alisha","email":"alex@gmail.com","age":"22","weight":"44","gender":"male","password":"Alex@1122","confirm_password":"Alewx@1122"}
+[05-Dec-2025 08:41:46 Europe/Berlin] Validation fields - username: Alisha, email: alex@gmail.com, age: 22, weight: 44, gender: male
+[05-Dec-2025 08:41:54 Europe/Berlin] POST data: {"username":"Alisha","email":"alex@gmail.com","age":"22","weight":"44","gender":"male","password":"Alex@1122","confirm_password":"Alex@1122"}
+[05-Dec-2025 08:41:54 Europe/Berlin] Validation fields - username: Alisha, email: alex@gmail.com, age: 22, weight: 44, gender: male
+[05-Dec-2025 08:41:55 Europe/Berlin] Gender value before bind_param: 'male'
+[05-Dec-2025 08:41:55 Europe/Berlin] Signup response: {"alertType":"success","alertText":"Signup successful. You can now log in."}

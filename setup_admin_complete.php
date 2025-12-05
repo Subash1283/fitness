@@ -61,9 +61,9 @@ if ($adminCheck->num_rows === 0) {
 
 // Create sample users for testing
 $sampleUsers = [
-    ['john_doe', 'john@example.com', 'password123', 25, 70.5, 'male'],
-    ['jane_smith', 'jane@example.com', 'password123', 28, 60.0, 'female'],
-    ['mike_wilson', 'mike@example.com', 'password123', 32, 75.0, 'male']
+    ['john_doe', 'john@gmail.com', 'password123', 25, 70.5, 'male'],
+    ['jane_smith', 'jane@gmail.com', 'password123', 28, 60.0, 'female'],
+    ['mike_wilson', 'mike@gmail.com', 'password123', 32, 75.0, 'male']
 ];
 
 foreach ($sampleUsers as $user) {

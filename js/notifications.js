@@ -5,6 +5,7 @@ class NotificationManager {
         this.notifications = [];
         this.unreadCount = 0;
         this.refreshInterval = null;
+        this.isSendingNotification = false; // Flag to prevent duplicate sends
         this.init();
     }
 
@@ -44,9 +45,15 @@ class NotificationManager {
 
     async loadNotifications() {
         try {
-            const response = await fetch('../backend/get_notifications.php', {
+            // Add cache-busting parameter to prevent browser caching
+            const timestamp = new Date().getTime();
+            const response = await fetch(`../backend/get_notifications.php?t=${timestamp}`, {
                 method: 'GET',
-                credentials: 'include'
+                credentials: 'include',
+                headers: {
+                    'Cache-Control': 'no-cache',
+                    'Pragma': 'no-cache'
+                }
             });
             
             if (!response.ok) {

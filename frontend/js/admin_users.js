@@ -216,13 +216,13 @@ class AdminUserManager {
     }
     
     async sendNotification() {
-        // This function was already well-structured and is kept as is.
         const target = document.getElementById('notificationTarget').value;
         const userId = document.getElementById('specificUserId').value;
         const type = document.getElementById('notificationType').value;
         const title = document.getElementById('notificationTitle').value;
         const message = document.getElementById('notificationMessage').value;
         const statusDiv = document.getElementById('notificationStatus');
+        const sendButton = document.querySelector('#notificationForm button[type="submit"]');
 
         if (!title || !message) {
             statusDiv.innerHTML = '<div class="alert alert-warning">Title and message cannot be empty.</div>';
@@ -232,13 +232,25 @@ class AdminUserManager {
             statusDiv.innerHTML = '<div class="alert alert-warning">Please enter a User ID.</div>';
             return;
         }
-        statusDiv.innerHTML = '<div class="alert alert-info">Sending...</div>';
+
+        // Prevent multiple clicks by disabling the button
+        const originalButtonText = sendButton.innerHTML;
+        sendButton.disabled = true;
+        sendButton.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Sending...';
+
+        statusDiv.innerHTML = '<div class="alert alert-info">Sending notification...</div>';
 
         try {
-            const response = await fetch(`${this.apiBase}send_notifications.php`, {
+            // Add cache-busting parameter to prevent browser caching
+            const timestamp = new Date().getTime();
+            const response = await fetch(`${this.apiBase}send_notifications_enhanced.php?t=${timestamp}`, {
                 method: 'POST',
                 credentials: 'include',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Cache-Control': 'no-cache',
+                    'Pragma': 'no-cache'
+                },
                 body: JSON.stringify({
                     target: target,
                     user_id: target === 'specific' ? userId : null,
@@ -252,10 +264,19 @@ class AdminUserManager {
             if (data.success) {
                 document.getElementById('notificationForm').reset();
                 document.getElementById('specificUserContainer').style.display = 'none';
+                
+                // Force refresh notifications for all users
+                if (window.notificationManager) {
+                    window.notificationManager.loadNotifications();
+                }
             }
         } catch (error) {
             statusDiv.innerHTML = '<div class="alert alert-danger">An error occurred. Could not send notification.</div>';
             console.error('Error sending notification:', error);
+        } finally {
+            // Re-enable the button
+            sendButton.disabled = false;
+            sendButton.innerHTML = originalButtonText;
         }
     }
     

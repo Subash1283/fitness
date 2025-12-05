@@ -25,12 +25,10 @@ try {
     $stmt->bind_param("i", $userId);
     
     if ($stmt->execute()) {
-        // Send notification to user
-        $notificationStmt = $conn->prepare("INSERT INTO notifications (user_id, title, message, type, is_read, created_at) VALUES (?, ?, ?, 'admin', 0, NOW())");
-        $title = "Account Verified";
-        $message = "Your account has been verified by the admin.";
-        $notificationStmt->bind_param("iss", $userId, $title, $message);
-        $notificationStmt->execute();
+        // Send notification to user using the service
+        require_once 'notification_service.php';
+        $service = new NotificationService($conn);
+        $service->sendNotification($userId, "Account Verified", "Your account has been verified by the admin.", 'admin');
         
         echo json_encode(['success' => true, 'message' => 'User verified successfully']);
     } else {

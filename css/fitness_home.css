@@ -47,8 +47,8 @@ body {
 /* Hero Section Fixes */
 .hero {
     position: relative;
-    background: url('../images/pho.jpg') center center/cover no-repeat;
-    height: 650px;
+    background: url('../images/fi.jpg') center center/cover no-repeat;
+    height: 450px;
     color: white;
     display: flex;
     align-items: center;
@@ -56,6 +56,7 @@ body {
     text-align: center;
     padding: 0 1rem;
 }
+
 
 .hero-overlay {
     position: absolute;

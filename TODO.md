@@ -1,7 +1,5 @@
-# TODO: Update files to return users in ascending order
+# TODO: Add Password Visibility Toggle to Admin Login
 
-## Tasks:
-- [ ] Fix backend/fetch_users.php - change ORDER BY from DESC to ASC
-- [ ] Fix backend/admin_get_users.php - correct typo "ASCE" to "ASC" and simplify ordering logic
-- [ ] Update backend/test_users_fetch.php - add explicit ORDER BY clause for consistency
-- [ ] Verify changes work correctly
+- [ ] Add position-relative class to password input div in admin_login.html
+- [ ] Add toggle button with bi-eye icon inside the password input div
+- [ ] Add JavaScript to toggle password visibility and icon class
