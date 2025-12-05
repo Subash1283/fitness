@@ -47,8 +47,8 @@ body {
 /* Hero Section Fixes */
 .hero {
     position: relative;
-    background: url('../images/fi.jpg') center center/cover no-repeat;
-    height: 450px;
+    background: url('../images/f.jpg') center center/cover no-repeat;
+    height: 480px;
     color: white;
     display: flex;
     align-items: center;
